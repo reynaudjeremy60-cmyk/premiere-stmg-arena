@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Première STMG Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1B1147;--night:#120A33;--ink:#FFF6E5;--coral:#FF4D5E;--sun:#FFD23F;--mint:#3DF5D0;--vio:#B892FF;--blue:#5BC0FF;--ok:#7CE35B;
+ --disp:"Bowlby One","Arial Black",Impact,sans-serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;--u:min(1vw,1.78vh)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:var(--body);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ background:radial-gradient(circle at 50% -25%,#5632D6 0,transparent 58%),radial-gradient(#ffffff12 1.5px,transparent 1.7px) 0 0/22px 22px,linear-gradient(180deg,#1B1147,#120A33) #120A33}
+body.host::before,body.host::after{content:"";position:fixed;top:-30vh;width:55vw;height:160vh;pointer-events:none;background:linear-gradient(180deg,#ffffff1c,transparent 75%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sweep 9s ease-in-out infinite alternate}
+body.host::before{left:-8vw;transform:rotate(-24deg)}body.host::after{right:-8vw;animation-delay:-4.5s;animation-direction:alternate-reverse}
+@keyframes sweep{from{transform:rotate(-26deg)}to{transform:rotate(22deg)}}
+#app{position:relative;height:100%;z-index:1}
+.pl #app{font-size:clamp(15px,2.25vmin,22px);overflow-y:auto}
+.host #app{font-size:var(--u)}
+h1,h2,h3,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.btn{font-family:var(--disp);font-weight:400;font-size:1.05em;background:var(--ink);color:var(--night);border:.16em solid var(--night);border-radius:.8em;box-shadow:0 .28em 0 var(--night);padding:.55em 1.1em;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(.2em);box-shadow:0 .08em 0 var(--night)}
+.btn.go{background:var(--sun)}.btn.warn{background:var(--coral)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);box-shadow:none}
+.btn.ic{padding:.45em .7em;background:#ffffff1f;color:var(--ink);border-color:transparent;box-shadow:none}
+.tg{display:inline-block;font-size:.78em;font-weight:700;padding:.22em .75em;border-radius:99px;color:var(--night);border:0;white-space:nowrap}
+.sE{background:var(--sun)}.sM{background:var(--coral)}.sG{background:var(--mint)}.sD{background:var(--vio)}.tg.off{opacity:.35}
+.hint{font-size:.85em;opacity:.75}.net{font-size:.85em}.net.online{color:var(--mint)}.net.local{color:var(--sun)}.net.error,.net.off{color:var(--coral)}
+.av{width:3.4em;height:3.4em;flex:none;filter:drop-shadow(.1em .14em 0 var(--night))}
+.av.big{width:min(36vmin,10.5em);height:min(36vmin,10.5em)}.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6%) rotate(3deg)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .35s}
+@keyframes pop{40%{transform:scale(1.35)}}.pop{animation:pop .3s}
+@keyframes bump{from{transform:scale(1.9);opacity:0}to{transform:scale(1);opacity:1}}.bump{animation:bump .35s cubic-bezier(.2,1.5,.4,1)}
+.logo{display:inline-flex;flex-direction:column;align-items:center;transform:rotate(-3deg);line-height:.9}
+.logo small{font-family:var(--disp);font-size:1.5em;background:var(--coral);color:var(--ink);padding:.25em .9em .2em;transform:skewX(-10deg);border:.14em solid var(--night);box-shadow:.2em .2em 0 var(--night)}
+.logo span{font-family:var(--disp);font-size:7.5em;color:var(--sun);-webkit-text-stroke:.035em var(--night);text-shadow:.045em .045em 0 var(--coral),.09em .09em 0 var(--night);letter-spacing:.02em;margin-top:.06em}
+.logo.sm{font-size:.5em}
+.center{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;text-align:center;padding:1.5em}
+.center h1,.resw h1,.tabw h1,.builder h1,.solo h1{font-family:var(--disp);font-weight:400;font-size:2em;line-height:1.1}
+.big{font-family:var(--disp);font-size:2.6em;color:var(--sun)}
+.toast{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);background:var(--ink);color:var(--night);font-weight:700;padding:.8em 1.3em;border-radius:1em;border:3px solid var(--night);box-shadow:0 5px 0 var(--night);z-index:90;max-width:90vw;text-align:center}
+#netw{position:fixed;top:0;left:0;right:0;background:var(--coral);color:var(--night);font-weight:700;text-align:center;padding:.4em;z-index:80}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+
+/* ---------------------------------------------------------------- régie */
+.hchip{position:fixed;bottom:1.1em;left:1.2em;font-size:.95em;opacity:.85;z-index:5;background:#120A3399;padding:.35em .9em;border-radius:99px}.hchip b{font-family:var(--disp);color:var(--sun);font-size:1.15em;letter-spacing:.08em}
+#ctl{position:fixed;right:1.2em;bottom:1em;display:flex;gap:.6em;align-items:center;z-index:6;font-size:1.05em}
+.lobby{height:100%;display:flex;flex-direction:column;align-items:center;padding:2.2em 3em 5em;gap:1.1em}
+.lobby .logo{font-size:1.25em}.pitch{font-size:1.5em;opacity:.9;text-align:center}
+.joinbox{display:flex;align-items:center;gap:2.5em;margin-top:.6em}
+.how{display:flex;flex-direction:column;gap:.2em;font-size:1.5em}.how b{font-size:1.25em;color:var(--mint);user-select:text}
+.code{display:flex;gap:.6em}.code i{font:400 6.4em var(--disp);font-style:normal;background:var(--ink);color:var(--night);width:1.15em;text-align:center;border-radius:.16em;border:.05em solid var(--night);box-shadow:.07em .07em 0 var(--coral);line-height:1.25}
+.code i:nth-child(odd){transform:rotate(-3deg)}.code i:nth-child(even){transform:rotate(2.5deg)}
+#qr{width:9.5em;height:9.5em;background:#fff;border-radius:.8em;padding:.3em}#qr:empty{display:none}#qr svg{width:100%;height:100%}
+.count{font-family:var(--disp);font-size:1.7em;color:var(--sun)}
+.crowd{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:.4em 1em;max-width:96em;overflow:hidden}
+.fan{width:6.6em;display:flex;flex-direction:column;align-items:center;animation:bump .4s cubic-bezier(.2,1.5,.4,1)}.fan .av{width:5em;height:5em;animation:bob 1.7s ease-in-out infinite}.fan:nth-child(3n) .av{animation-delay:-.5s}.fan:nth-child(3n+1) .av{animation-delay:-1.1s}
+.fan b{font-size:1.05em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day{font:400 4em/1 var(--disp);color:var(--sun);text-shadow:.06em .06em 0 var(--coral)}.day small{display:block;font:500 .3em var(--body);color:var(--ink);text-shadow:none;margin-top:.5em}.day.sm{font-size:2.5em}
+.intro{height:100%;display:grid;grid-template-columns:36em 1fr;gap:3em;padding:3em 3em 5.5em}
+.il{display:flex;flex-direction:column;gap:1.6em}
+.gcard{background:var(--ink);color:var(--night);border-radius:1.6em;padding:1.6em 2em;transform:rotate(-1.5deg);box-shadow:.7em .7em 0 var(--coral);border:.2em solid var(--night);animation:cardin .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardin{from{transform:rotate(-8deg) scale(.8);opacity:0}}
+.gic{font-size:4.4em;line-height:1}.gcard h1{font:400 3.2em/1.05 var(--disp);margin:.1em 0}.insp{font-size:1.3em;font-weight:700;color:#C81E3A}
+.gcard ol{font-size:1.32em;line-height:1.35;padding-left:1.2em;margin:.7em 0}.gcard li{margin:.3em 0}.gdur{font-size:1.15em;font-weight:700;border-top:.12em dashed #120A3355;padding-top:.6em}.gdur span{font-weight:500}
+.cal{display:flex;gap:.5em;flex-wrap:wrap}.cal i{font-style:normal;font-size:1.5em;width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:50%;background:#ffffff1a;border:.1em solid transparent}
+.cal .done{background:var(--mint);opacity:.55}.cal .cur{background:var(--sun);border-color:var(--ink);transform:scale(1.2)}
+.ir{display:flex;flex-direction:column;gap:1.2em;min-width:0}.ir h2{font:400 2.2em var(--disp)}p.solonote{font-size:1.4em;color:var(--mint)}
+.duels{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1em 1.3em;align-content:start}
+.duel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.3em;padding:.45em .7em .85em;border-radius:1em;border:.16em solid #FFF6E566;
+ background:linear-gradient(90deg,#FFD23F2e,#120A3388 45%,#120A3388 55%,#3DF5D02e);animation:slidein .5s both;animation-delay:calc(var(--i)*45ms);transition:border-color .3s}
+@keyframes slidein{from{opacity:0;transform:translateY(1.2em) scale(.94)}}
+.side{display:grid;align-items:center;gap:0 .5em;min-width:0}.side.l{grid-template-columns:auto 1fr;grid-template-areas:"a w" "a s"}.side.r{grid-template-columns:1fr auto;grid-template-areas:"w a" "s a";text-align:right}
+.side .av{grid-area:a}.who{grid-area:w;min-width:0}.side .sc{grid-area:s}
+.nm{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who small{display:block;font-size:.62em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc{font:400 1.75em/1 var(--disp);transition:transform .3s}.side.l .sc{color:var(--sun)}.side.r .sc{color:var(--mint)}.side.l .sc{transform-origin:left}.side.r .sc{transform-origin:right}
+.mid span{font:400 1.1em var(--disp);color:var(--coral);transform:rotate(-8deg);display:block}
+.tug{position:absolute;left:.7em;right:.7em;bottom:.3em;height:.36em;border-radius:99px;background:var(--mint);overflow:hidden}.tug i{display:block;height:100%;width:var(--sh,50%);background:var(--sun);transition:width .5s;border-right:.2em solid var(--night)}
+.duel.la{border-color:var(--sun)}.duel.lb{border-color:var(--mint)}.la .side.l .sc,.lb .side.r .sc{transform:scale(1.22)}
+@keyframes flipl{30%{background-color:#FFF6E5;transform:scale(1.04)}}.duel.flip{animation:flipl .5s}
+.dtag{position:absolute;top:-.85em;left:1em;background:var(--coral);color:var(--ink);font:400 .62em var(--disp);padding:.2em .8em;border-radius:.5em;border:.15em solid var(--night);transform:rotate(-2deg);z-index:1}
+.play .k1{font-size:3em}.play .k2{font-size:1.9em}.play .k3{font-size:1.25em}.play .k4{font-size:1em}
+.intro .k1{font-size:2em}.intro .k2{font-size:1.5em}.intro .k3{font-size:.96em}.intro .duels{gap:.65em 1em}.intro .k4{font-size:.82em}
+.poster .sc,.poster .tug{display:none}.poster{padding:.6em .5em}.poster .side.l,.poster .side.r{grid-template-columns:1fr;grid-template-areas:"a" "w";justify-items:center;text-align:center}.poster .av{width:3.2em;height:3.2em}
+.play{height:100%;display:flex;flex-direction:column;padding:0 3em 4.5em}
+.ptop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.3em 0 1.2em;gap:2em}
+.pr{text-align:right;display:flex;flex-direction:column;gap:.2em;}.pr b{font:400 1.9em var(--disp)}.pr span{font-size:1.25em;color:var(--mint);min-height:1.3em}
+@keyframes tickin{from{opacity:0;transform:translateX(2em)}}#tick.in{animation:tickin .4s}
+.clock{font:400 6em/1 var(--disp);color:var(--night);background:var(--sun);min-width:2.1em;text-align:center;padding:.12em .25em .06em;border-radius:.25em;border:.06em solid var(--night);box-shadow:.09em .09em 0 var(--coral);transform:rotate(-2deg)}
+@keyframes hot{50%{transform:rotate(2deg) scale(1.12)}}.clock.hot{background:var(--coral);color:var(--ink);animation:hot .5s infinite}
+.rt{font:400 4.4em/1 var(--disp);color:var(--sun);text-shadow:.06em .06em 0 var(--coral);transform:rotate(-2deg)}
+.cd{display:none}.cd.on,.cd.go{position:fixed;inset:0;display:grid;place-items:center;background:#120A33d9;font:400 20em var(--disp);color:var(--sun);text-shadow:.05em .05em 0 var(--coral);z-index:8}.cd.go{color:var(--mint);animation:bump .3s}
+.res .duel .side{transition:opacity .6s .9s,filter .6s .9s}.res .wa .side.r,.res .wb .side.l{opacity:.38;filter:grayscale(.8)}
+.res .wa .side.l::after,.res .wb .side.r::after{content:"Victoire";position:absolute;top:-.9em;font:400 .7em var(--disp);background:var(--sun);color:var(--night);padding:.15em .7em;border-radius:.5em;border:.15em solid var(--night);animation:bump .4s 1s both}
+.res .wa .side.l::after{right:54%;transform:rotate(-4deg)}.res .wb .side.r::after{right:1em}.res .wa{border-color:var(--sun)}.res .wb{border-color:var(--mint)}
+.chal{margin-top:1em;display:flex;flex-wrap:wrap;gap:.5em 1.6em;align-items:center;font-size:1.25em}.chal b{font-family:var(--disp);font-weight:400;color:var(--vio)}.chal span{display:inline-flex;align-items:center;gap:.3em}.chal .av{width:1.7em;height:1.7em}.chal i{font-style:normal;color:var(--sun);font-weight:700}
+.table{height:100%;display:flex;flex-direction:column;padding:0 3em 4.5em}
+.rows{display:grid;gap:0 3em;font-size:1.5em}.rows.two{grid-template-columns:1fr 1fr}.rows.dense{font-size:.8em}
+.row{display:grid;grid-template-columns:2em 2.3em 2.3em minmax(0,1fr) auto 4.2em 2.6em;align-items:center;gap:.4em;height:2.62em;margin-bottom:.16em;padding:0 .7em 0 .3em;border-radius:.6em;background:#ffffff14;animation:rowin .45s both;animation-delay:calc(var(--i)*40ms)}
+@keyframes rowin{from{opacity:0;transform:translateX(-2em)}}
+.row .av{width:2.1em;height:2.1em}.rk{font-family:var(--disp);text-align:center}.mv{font-size:.7em;font-weight:700;opacity:.6}.mv.up{color:var(--ok);opacity:1}.mv.dn{color:var(--coral);opacity:1}
+.vnd{font-size:.68em;opacity:.8;white-space:pre}.tsc{font-size:.78em;text-align:right;color:var(--mint)}.pt{font:400 1.25em var(--disp);color:var(--sun);text-align:right}
+.row.qual{background:linear-gradient(90deg,#3DF5D03d,#ffffff14 60%);box-shadow:inset .25em 0 0 var(--mint)}.row.qual:first-child{background:linear-gradient(90deg,#FFD23F66,#ffffff14 70%);box-shadow:inset .25em 0 0 var(--sun)}
+.bracket{display:flex;gap:2.2em;font-size:1.3em}.bcol{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:1em;min-width:0}.bcol h3{font:400 1.2em var(--disp);color:var(--vio)}
+.bm{background:#ffffff14;border:.14em solid #FFF6E555;border-radius:.8em;padding:.3em .6em}.bm.cur{border-color:var(--sun);background:#FFD23F26}
+.brow{display:flex;align-items:center;gap:.5em;height:2.5em}.brow .av{width:2em;height:2em}.brow b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brow span{font-family:var(--disp);color:var(--sun)}.brow.l{opacity:.4}.brow.w b{color:var(--sun)}.tbd{opacity:.45;font-weight:500}
+.end{height:100%;display:flex;flex-direction:column;align-items:center;padding:1.6em 3em 5em;gap:1em}.champ{font:400 3.6em var(--disp);color:var(--sun);text-shadow:.05em .05em 0 var(--coral);text-align:center}
+.podium{display:flex;align-items:flex-end;gap:1.5em;flex:1}.pod{display:flex;flex-direction:column;align-items:center;animation:rise .9s both cubic-bezier(.2,1.3,.4,1)}.pod b{font:400 1.9em var(--disp)}
+@keyframes rise{from{transform:translateY(60%);opacity:0}}.pod.p2{animation-delay:.6s}.pod.p3{animation-delay:.2s}.pod.p1{animation-delay:1.2s}
+.pod .av{width:10em;height:10em}.pod.p1 .av{width:14em;height:14em;animation:bob 1.4s infinite}.stepb{width:15em;display:grid;place-items:center;font:400 4em var(--disp);color:var(--night);border:.05em solid var(--night);border-bottom:0;border-radius:.2em .2em 0 0;font-size:3.4em;width:4.4em}
+.p1 .stepb{height:2.5em;background:var(--sun)}.p2 .stepb{height:1.7em;background:var(--ink)}.p3 .stepb{height:1.2em;background:var(--coral)}
+.awards{display:flex;flex-wrap:wrap;justify-content:center;gap:.8em 1em}.aw{display:flex;align-items:center;gap:.7em;background:var(--ink);color:var(--night);border-radius:1em;padding:.5em 1.1em;border:.15em solid var(--night);box-shadow:.25em .25em 0 var(--vio)}
+.aw>span{font-size:2.2em}.aw small{display:block;font-size:.9em;font-weight:700;color:#C81E3A}.aw b{font:400 1.4em var(--disp);display:block}.aw i{font-style:normal;font-size:.95em}
+.emo{position:fixed;bottom:-3em;z-index:60;display:flex;flex-direction:column;align-items:center;animation:floatup 3.5s ease-out forwards;pointer-events:none;font-size:calc(var(--u)*1.1)}.emo span{font-size:4em}.emo b{background:#120A33cc;padding:.1em .6em;border-radius:99px}
+@keyframes floatup{to{transform:translateY(-78vh) rotate(8deg);opacity:0}}
+#modal{position:fixed;inset:0;background:#120A33cc;z-index:40;display:grid;place-items:center;font-size:16px;padding:20px}
+.mbox{background:var(--ink);color:var(--night);border-radius:20px;padding:24px 28px;max-width:760px;width:100%;max-height:90vh;overflow:auto;border:4px solid var(--night);box-shadow:8px 8px 0 var(--coral);user-select:text}
+.mbox h2{font:400 1.7em var(--disp);margin-bottom:.4em}.mbox h3{font-size:1.05em;margin:1.1em 0 .4em;border-top:2px dashed #120A3333;padding-top:.8em}
+.chs{display:flex;flex-direction:column;gap:.25em;margin:.5em 0}.ch{display:flex;gap:.5em;align-items:center}.ch input{width:1.15em;height:1.15em}
+.seg{display:flex;flex-wrap:wrap;gap:.6em}.mbox .btn.ghost{color:var(--night);border-color:var(--night)}.mfoot{margin-top:1.2em;text-align:right}
+.plist{display:flex;flex-wrap:wrap;gap:.4em}.pchip{background:#120A331a;border-radius:99px;padding:.2em .7em}.pchip button{border:0;background:none;color:#C81E3A;font-weight:700}
+.bil{display:flex;flex-direction:column;gap:.45em}.bs{display:grid;grid-template-columns:11em 1fr 9em;gap:.8em;align-items:center}.bs.sm{grid-template-columns:19em 1fr 9em;font-size:.9em}.bar{height:.9em;background:#120A3322;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--sun),var(--ok))}
+
+/* -------------------------------------------------------------- joueur */
+.home,.builder,.solo,.vsw,.resw,.tabw{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1em;padding:1.4em;text-align:center}
+.home .logo{font-size:min(1em,4.6vw)}.home .pitch{font-size:1.1em;max-width:30em}
+.hcard{background:var(--ink);color:var(--night);border-radius:1.3em;padding:1.1em 1.4em;border:3px solid var(--night);box-shadow:.4em .4em 0 var(--coral);display:flex;flex-direction:column;gap:.6em;font-weight:700}
+.hrow{display:flex;gap:.8em;justify-content:center;flex-wrap:wrap}.hlinks{display:flex;flex-direction:column;gap:.6em;font-size:.85em}
+input{font:inherit;color:var(--night);background:#fff;border:3px solid var(--night);border-radius:.7em;padding:.4em .7em;user-select:text;-webkit-user-select:text}
+#jc{font:400 2.2em var(--disp);width:5.4em;text-align:center;letter-spacing:.18em}#bn{font-size:1.4em;font-weight:700;text-align:center;width:min(16em,86vw)}
+.bprev{filter:drop-shadow(0 0 2em #5632D6)}.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;max-width:44em}@media(max-width:640px){.bgrid{grid-template-columns:repeat(2,1fr)}}
+.bf{display:flex;align-items:center;justify-content:space-between;gap:.4em;background:#ffffff1a;border-radius:1em;padding:.3em .4em;font-weight:700}.bf .btn.ic{font-size:1.1em;background:var(--ink);color:var(--night)}
+.vst{font:400 1.25em var(--disp);background:var(--coral);padding:.3em 1.1em;transform:skewX(-8deg) rotate(-2deg);border:3px solid var(--night);box-shadow:.25em .25em 0 var(--night)}
+.vs{display:flex;align-items:center;justify-content:center;gap:1.2em}.vsp{display:flex;flex-direction:column;align-items:center;gap:.2em;animation:bump .45s cubic-bezier(.2,1.4,.4,1)}.vsp b{font:400 1.4em var(--disp)}.vsp em{font:400 2.3em var(--disp);font-style:normal;color:var(--sun)}
+.vsx{font:400 3em var(--disp);color:var(--coral);transform:rotate(-10deg);text-shadow:.06em .06em 0 var(--night)}
+.gmini{background:var(--ink);color:var(--night);border-radius:1.2em;padding:1em 1.4em;max-width:34em;text-align:left;border:3px solid var(--night)}.gmini h2{font:400 1.5em var(--disp)}.gmini ol{margin:.5em 0 0;padding-left:1.2em;line-height:1.4}
+.resw h1{font-size:3.1em}.resw.o2 h1{color:var(--sun);text-shadow:.05em .05em 0 var(--coral)}.resw.o0 h1{color:var(--coral)}.gain{font-size:1.15em;font-weight:500}
+.corr{background:var(--ink);color:var(--night);border-radius:1.1em;padding:.9em 1.2em;max-width:40em;width:100%;text-align:left;border:3px solid var(--night);user-select:text}.corr>b{font-family:var(--disp);font-weight:400;font-size:1.15em}.corr div{padding:.45em 0;border-top:2px dashed #120A3326;margin-top:.45em}.corr span{display:block;font-size:.95em}.corr em{font-style:normal;font-weight:700;color:#B3122F}.corr.ok{text-align:center;background:var(--ok)}
+.reacts{display:flex;gap:.5em;margin-top:.4em}.reacts button{font-size:1.6em;width:2em;height:2em;border-radius:50%;background:#ffffff1f;border:2px solid #FFF6E555}
+.tabw .rows{font-size:1em;width:min(30em,100%)}.tabw .row{grid-template-columns:2em 2.3em minmax(0,1fr) 2.6em;text-align:left;animation:none}.row.me{outline:3px solid var(--sun)}.gap{opacity:.6}
+.cdn{font:400 9em/1 var(--disp);color:var(--sun);text-shadow:.05em .05em 0 var(--coral)}
+.sch{display:flex;gap:.5em;flex-wrap:wrap;justify-content:center}.sch .tg{font-size:1em;padding:.4em 1em}
+.gtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:.8em;width:min(60em,100%)}.gtile{background:var(--ink);color:var(--night);border:3px solid var(--night);border-radius:1.1em;box-shadow:0 .3em 0 var(--night);padding:.8em .5em;display:flex;flex-direction:column;align-items:center;gap:.15em}.gtile span{font-size:2.2em}.gtile b{font-family:var(--disp);font-weight:400}.gtile small{font-size:.8em;color:#C81E3A;font-weight:700}
+
+/* ---------------------------------------------------------------- jeux */
+.g{height:100%;display:flex;flex-direction:column;position:relative}
+.hud{display:grid;grid-template-columns:1fr minmax(0,2.2fr) 1fr;align-items:center;gap:.8em;padding:.5em .9em;background:#120A33aa}
+.hme,.hop{display:flex;align-items:center;gap:.4em}.hop{justify-content:flex-end}.hud .av{width:2.5em;height:2.5em}.hme b{font:400 1.8em var(--disp);color:var(--sun)}.hop b{font:400 1.4em var(--disp);color:var(--mint)}
+.hmid{text-align:center}.hname{font-size:.8em;font-weight:700;opacity:.85}.hbar{height:.7em;background:#ffffff26;border-radius:99px;overflow:hidden;margin:.2em 0}.hbar i{display:block;height:100%;background:var(--sun);transform-origin:left;transition:transform .12s linear}.htime{font:400 1em var(--disp)}
+.hot .hbar i{background:var(--coral)}.hot .htime{color:var(--coral)}
+.gbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:.9em;padding:.9em;width:100%;max-width:62em;margin:0 auto;overflow-y:auto}
+@keyframes fok{from{box-shadow:inset 0 0 0 .7em var(--ok)}}@keyframes fko{from{box-shadow:inset 0 0 0 .7em var(--coral)}}.g.fok{animation:fok .5s}.g.fko{animation:fko .5s}
+.fly{position:absolute;top:3.4em;left:3.6em;pointer-events:none}.fl{position:absolute;font:400 1.5em var(--disp);animation:flyup .9s forwards;white-space:nowrap}.fl.p{color:var(--sun)}.fl.m{color:var(--coral)}@keyframes flyup{to{transform:translateY(-1.6em);opacity:0}}
+.q{background:var(--ink);color:var(--night);border-radius:1.2em;padding:1em 1.3em;border:3px solid var(--night);box-shadow:0 .35em 0 var(--coral);position:relative;text-align:left}
+.q h2{font-size:1.4em;line-height:1.25;margin-top:.35em;font-weight:700}.q .sub{font-weight:500;margin-top:.2em}
+.qbar{height:.45em;background:#120A3322;border-radius:99px;overflow:hidden;margin-top:.7em}.qbar i{display:block;height:100%;background:var(--coral);transform-origin:left;animation:shrink linear forwards}@keyframes shrink{to{transform:scaleX(0)}}
+.opts,.moles,.traps{display:grid;grid-template-columns:1fr 1fr;gap:.8em;flex:1;align-content:stretch}@media(max-width:560px){.opts,.traps{grid-template-columns:1fr}}
+.opt,.mole,.bin,.tp{font-size:1.12em;font-weight:700;line-height:1.2;color:var(--night);border:3px solid var(--night);border-radius:1em;box-shadow:0 .3em 0 var(--night);padding:.7em .8em;min-height:4.2em}
+.c0{background:var(--coral)}.c1{background:var(--sun)}.c2{background:var(--mint)}.c3{background:var(--vio)}
+.opt:active,.mole:active,.bin:active,.tp:active{transform:translateY(.2em);box-shadow:0 .1em 0 var(--night)}
+.good{background:var(--ok)!important;outline:.25em solid var(--ink)}.bad{background:#6B6480!important;color:#fff;animation:shake .35s}.dim{opacity:.32}
+.streak{text-align:center;font-family:var(--disp);color:var(--sun);min-height:1.4em}
+.vfw{flex:1;display:flex;flex-direction:column;gap:.8em;align-items:stretch}.mult{font:400 1.9em var(--disp);color:var(--mint);text-align:center}
+.vfcard{flex:1;background:var(--ink);color:var(--night);border-radius:1.4em;border:3px solid var(--night);box-shadow:0 .4em 0 var(--vio);padding:1.2em 1.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8em;text-align:center;transition:transform .35s,opacity .35s;touch-action:none;min-height:9em}
+.vfcard p{font-size:1.55em;font-weight:700;line-height:1.25}.vfcard.left{transform:translateX(-110%) rotate(-14deg);opacity:0}.vfcard.right{transform:translateX(110%) rotate(14deg);opacity:0}
+.vfx{min-height:3em;text-align:center;font-size:1.1em}.vfx b{color:var(--sun)}
+.vfb{display:grid;grid-template-columns:1fr 1fr;gap:1em}.vb{font:400 1.9em var(--disp);color:var(--night);height:2.9em;border:3px solid var(--night);border-radius:.6em;box-shadow:0 .18em 0 var(--night)}.vb.f{background:var(--coral)}.vb.v{background:var(--mint)}.vb:active{transform:translateY(.12em)}
+.tri,.ordw,.bl{flex:1;display:flex;flex-direction:column;gap:.8em;min-height:0}.trit{display:flex;flex-direction:column;align-items:flex-start;gap:.3em}.trit b{font-size:1.4em;line-height:1.2}
+.lane{flex:1;position:relative;min-height:11em;border:3px dashed #FFF6E544;border-radius:1.2em;overflow:hidden;background:#120A3366}
+.chip{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--ink);color:var(--night);font-size:1.3em;font-weight:700;padding:.55em 1em;border-radius:.7em;border:3px solid var(--night);box-shadow:0 .25em 0 var(--vio);max-width:92%;width:max-content;text-align:center;animation:fall linear forwards}
+@keyframes fall{to{top:calc(100% - 3.6em)}}.chip.in{animation-play-state:paused;opacity:0;transition:opacity .25s}.chip.out{animation-play-state:paused;background:#6B6480;color:#fff}
+.bins{display:grid;gap:.7em}.b2{grid-template-columns:1fr 1fr}.b3{grid-template-columns:repeat(3,1fr)}.b4{grid-template-columns:1fr 1fr}.bin.hit{background:var(--ok)}.bin.show{outline:.28em solid var(--ink);background:var(--ok)}.bin.miss{opacity:.3}
+.duo{flex:1;display:grid;grid-template-columns:.8fr 1.2fr;gap:.9em}.col{display:flex;flex-direction:column;gap:.55em}
+.dc{flex:1;min-height:3.3em;border:3px solid var(--night);border-radius:.9em;box-shadow:0 .25em 0 var(--night);color:var(--night);padding:.4em .7em;transition:opacity .3s,transform .15s}.dc.t{background:var(--sun);font-weight:700;font-size:1.12em}.dc.d{background:var(--ink);font-size:.98em;font-weight:500;line-height:1.2}
+.dc.sel{outline:.25em solid var(--mint);transform:scale(1.03)}.dc.gone{opacity:0;pointer-events:none}
+.trap{display:flex;flex-direction:column;gap:.35em;transition:transform .6s,opacity .6s;transform-origin:top}.tp{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:.4em;min-height:4.6em}.bet{font:400 1.3em var(--disp);background:var(--night);color:var(--sun);border-radius:99px;padding:.05em .8em;min-width:3.4em}
+.tb{display:flex;gap:.4em}.tb button{flex:1;background:#ffffff26;border:2px solid #FFF6E566;border-radius:.6em;font-weight:700;padding:.3em}.trap.has .tp{outline:.22em solid var(--ink)}
+.tb button{color:var(--ink)}.trap.open{transform:perspective(30em) rotateX(72deg);opacity:.22}.trap.safe .tp{background:var(--ok);outline:.25em solid var(--ink)}
+.bank{display:flex;align-items:center;justify-content:space-between;gap:.8em;flex-wrap:wrap;font-weight:700}.bank b{font:400 1.4em var(--disp);color:var(--sun)}#dmsg{color:var(--mint)}
+.bz h2{min-height:3.9em}.pts{position:absolute;top:.5em;right:.8em;font:400 1.9em var(--disp);color:#C81E3A}
+.sky{flex:1;position:relative;min-height:14em;border-radius:1.2em;overflow:hidden;background:radial-gradient(#fff 1px,transparent 1.4px) 0 0/38px 38px,radial-gradient(#fff8 1px,transparent 1.4px) 19px 12px/52px 52px,#0B0624;border:3px solid var(--night)}
+.inv{position:absolute;top:0;width:25%;padding:0 .25em;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:.15em;animation:descend linear forwards}@keyframes descend{to{top:calc(100% - 6.6em)}}
+.al{width:3em;height:2.2em;background:currentColor;clip-path:polygon(18% 0,30% 0,30% 18%,70% 18%,70% 0,82% 0,82% 18%,100% 36%,100% 72%,86% 72%,86% 100%,62% 100%,62% 80%,38% 80%,38% 100%,14% 100%,14% 72%,0 72%,0 36%,18% 18%);position:relative}
+.al::after{content:"";position:absolute;left:26%;top:38%;width:48%;height:18%;background:linear-gradient(90deg,#0B0624 30%,transparent 30% 70%,#0B0624 70%)}
+.inv.c0{color:var(--coral)}.inv.c1{color:var(--sun)}.inv.c2{color:var(--mint)}.inv.c3{color:var(--vio)}
+.inv b{background:currentColor;border-radius:.6em;padding:.3em .45em;font-size:.95em;line-height:1.15;border:2px solid var(--night);width:100%}.inv b{-webkit-text-fill-color:var(--night)}
+@keyframes boom{to{transform:scale(1.8);opacity:0}}.inv.boom{animation:boom .45s forwards}.inv.fade{opacity:.15}.inv.dud{opacity:.3;filter:grayscale(1)}.inv.reveal b{outline:.22em solid var(--ok)}
+.base{background:var(--ink);color:var(--night);border-radius:1.1em;padding:.8em 1.2em;border:3px solid var(--night);box-shadow:0 -.3em 0 var(--mint) inset;text-align:left}.base p{font-size:1.3em;font-weight:700;margin-top:.3em;line-height:1.25}
+.steps{display:flex;flex-direction:column;gap:.55em}.stp{display:flex;align-items:center;gap:.8em;text-align:left;background:var(--ink);color:var(--night);border:3px solid var(--night);border-radius:.9em;box-shadow:0 .25em 0 var(--night);padding:.6em .9em;font-size:1.12em;font-weight:700;min-height:3.2em}
+.stp i{flex:none;width:1.9em;height:1.9em;border-radius:50%;border:3px dashed #120A3355;display:grid;place-items:center;font:400 1em var(--disp);font-style:normal}.stp.ok{background:var(--mint)}.stp.ok i{border-style:solid;background:var(--night);color:var(--mint)}
+.mole{background:var(--ink);border-width:.3em;animation:molein .35s both cubic-bezier(.2,1.5,.4,1);min-height:5em}@keyframes molein{from{transform:translateY(45%) scale(.5);opacity:0}}
+.mole.c0{border-color:var(--coral)}.mole.c1{border-color:var(--sun)}.mole.c2{border-color:var(--mint)}.mole.c3{border-color:var(--vio)}
+.word{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.1em;padding:.4em 0}.wd{display:inline-flex;gap:.22em}.word b{width:1.25em;height:1.7em;border-bottom:.2em solid var(--ink);font:400 1.5em var(--disp);display:grid;place-items:center}.word .pn{border:0;width:.6em}
+.word.won b{color:var(--mint);border-color:var(--mint)}.word.lost b{color:var(--coral)}.lives{text-align:center;font-size:1.3em;letter-spacing:.1em}
+.kb{display:flex;flex-direction:column;gap:.4em;align-items:center;margin-top:auto}.kb div{display:flex;gap:.35em}.ky{width:min(8.4vw,3.3em);height:3.1em;font:400 1.15em var(--disp);background:var(--ink);color:var(--night);border:3px solid var(--night);border-radius:.6em;box-shadow:0 .2em 0 var(--night);padding:0}
+.ky.hit{background:var(--mint)}.ky.no{background:#3B3360;color:#fff6;box-shadow:none}
+@media(prefers-reduced-motion:reduce){body.host::before,body.host::after,.bob,.fan .av{animation:none}}
+
+/* ------------------------------------------- championnat tous contre tous */
+.crowd.left{justify-content:flex-start;flex:0 1 auto}.intro .fan{width:6em}.intro .fan .av{width:4em;height:4em;animation:none}.fan small{font-size:.78em;opacity:.8;white-space:nowrap}
+.race{position:relative;flex:none}.rr{position:absolute;left:0;top:0;width:100%;height:2.4em;display:grid;grid-template-columns:1.9em 2.2em 7.5em minmax(0,1fr) 3.6em;align-items:center;gap:.45em;padding:0 .6em 0 .2em;border-radius:.6em;background:#ffffff12;transition:transform .55s cubic-bezier(.3,1.2,.4,1)}
+.race.two .rr{width:calc(50% - 1em)}.rr .av{width:2em;height:2em}.rr .rk{font-family:var(--disp);text-align:center}.rb{height:.9em;border-radius:99px;background:#ffffff14;overflow:hidden}.rb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--vio),var(--mint));transition:width .5s}
+.rs{font:400 1.15em var(--disp);text-align:right;color:var(--mint)}.rr.t1{background:#FFD23F40;box-shadow:inset .22em 0 0 var(--sun)}.rr.t1 .rb i{background:linear-gradient(90deg,var(--coral),var(--sun))}.rr.t1 .rs{color:var(--sun)}.rr.t2,.rr.t3{background:#3DF5D026}
+.jres{flex:1;display:grid;grid-template-columns:40em 1fr;gap:3em;align-items:start;min-height:0}.jres .podium{font-size:.78em;align-self:end;justify-content:center}.jres .pod em{font-style:normal;font-size:1.2em;color:var(--mint);margin-bottom:.3em}
+.bracket.b16{font-size:.74em;gap:1.2em}.bracket.b8{font-size:1.1em}
+.hop .rank{font-size:1.15em;white-space:nowrap}
+.res.serie .wa .side.l::after,.res.serie .wb .side.r::after{content:"Qualifié"}
+.res.serie.fin .wa .side.l::after,.res.serie.fin .wb .side.r::after{content:"Vainqueur"}
+
+</style>
+</head>
+<body class="pl">
+<div id="app"></div>
+<!-- Temps réel (Supabase) et QR code : chargés depuis un CDN ; le jeu reste jouable en solo sans eux -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+/* ======================================================================
+   PREMIÈRE STMG ARENA — championnat de révision en réseau
+   Économie (chapitres 1 à 4) · Management, Gestion, Droit (chapitres 1 à 3)
+   10 journées de duels sur 10 jeux, puis phase finale à élimination directe.
+   Un seul fichier : à déposer tel quel sur GitHub Pages.
+   ====================================================================== */
+/* ======================================================================
+   1) CONFIGURATION — connexion temps réel (Supabase Realtime, projet « Budget »,
+      le même que MSGN Arena). Aucune table n'est utilisée : simple diffusion.
+   ====================================================================== */
+const CONFIG={
+  SUPABASE_URL:"https://ugrzvirjnsvtlgdmfjhg.supabase.co",
+  SUPABASE_KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVncnp2aXJqbnN2dGxnZG1mamhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNDQ2NTAsImV4cCI6MjEwMDkyMDY1MH0.fOV_snoRgmQ81308Z1k3L-8-ULfRaarA_98Z5tZIlEc",
+  CHANNEL:"premarena-",
+  JOURNEES:10
+};
+
+/* ---------------------------------------------------------------- outils */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+function hash(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuf(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let OFF=0;const now=()=>Date.now()+OFF;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const tag=k=>`<span class="tg s${k[0]}">${SUBJ[k[0]].ic} ${SUBJ[k[0]].n}</span>`;
+const ord=n=>n===1?"1er":n+"e";
+
+/* Tirage équilibré entre les matières, puis file d'attente qui se recharge */
+function pick(type,ks,r){
+  const by={};for(const k of ks){const s=k[0];(by[s]=by[s]||[]).push(...(BANK[type][k]||[]).map(d=>({k,d})));}
+  const subs=shuf(Object.keys(by).filter(s=>by[s].length),r);for(const s of subs)by[s]=shuf(by[s],r);
+  const out=[],seen=new Set();let i=0;
+  while(subs.some(s=>by[s].length)){const s=subs[i++%subs.length];const it=by[s].pop();if(!it)continue;
+    if(type==="def"){const w=norm(it.d[0]);if(seen.has(w))continue;seen.add(w);}out.push(it);}
+  return out;
+}
+function feeder(type,ks,r,keep){let q=[];return()=>{if(!q.length){q=pick(type,ks,r);if(keep)q=q.filter(keep);q.reverse();}return q.pop();};}
+function allOf(type,ks){const o=[];for(const k of ks)for(const d of (BANK[type][k]||[]))o.push({k,d});return o;}
+
+/* ======================================================================
+   2) AVATARS — petits monstres à composer : [corps, couleur, yeux, bouche, chapeau, accessoire]
+   ====================================================================== */
+const AV={col:["#FF4D5E","#FFD23F","#3DF5D0","#B892FF","#FF8A3D","#5BC0FF","#7CE35B","#FF7AC8","#F6EBD3","#8E9BFF"],
+  n:[7,10,8,8,10,6],lab:["Corps","Couleur","Yeux","Bouche","Chapeau","Accessoire"]};
+const avRand=(r=Math.random)=>AV.n.map(n=>Math.floor(r()*n));
+function avSvg(a,cls=""){
+  const K="#120A33",W="#FFF6E5",S=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+  if(a==="bot")return `<svg class="av ${cls}" viewBox="0 0 120 120"><g ${S}><path d="M60 22V10" fill="none"/><circle cx="60" cy="8" r="6" fill="#FF4D5E"/><rect x="22" y="24" width="76" height="80" rx="14" fill="#9FB3C8"/><rect x="32" y="40" width="56" height="26" rx="8" fill="${K}"/><rect x="40" y="78" width="40" height="12" rx="4" fill="${W}"/><path d="M50 78v12M60 78v12M70 78v12" fill="none" stroke-width="2"/><rect x="10" y="50" width="12" height="26" rx="5" fill="#7C8FA6"/><rect x="98" y="50" width="12" height="26" rx="5" fill="#7C8FA6"/></g><circle cx="46" cy="53" r="6" fill="#3DF5D0"/><circle cx="74" cy="53" r="6" fill="#3DF5D0"/></svg>`;
+  const [b,c,e,m,h,x]=a,col=AV.col[c%AV.col.length];
+  const body=f=>[
+    `<path d="M60 22c26 0 40 18 40 44s-12 40-40 40-40-14-40-40 14-44 40-44z" ${f}/>`,
+    `<rect x="22" y="26" width="76" height="80" rx="24" ${f}/>`,
+    `<path d="M60 18c22 0 34 26 34 50s-14 38-34 38-34-14-34-38 12-50 34-50z" ${f}/>`,
+    `<path d="M24 106V60a36 36 0 0 1 72 0v46l-12-9-12 9-12-9-12 9-12-9z" ${f}/>`,
+    `<path d="M60 20c10 0 16 10 22 26 8 20 18 30 18 42 0 12-14 18-40 18s-40-6-40-18c0-12 10-22 18-42 6-16 12-26 22-26z" ${f}/>`,
+    `<path d="M26 102V46l-3-28 24 14h26l24-14-3 28v56q0 4-4 4H30q-4 0-4-4z" ${f}/>`,
+    `<g ${f}><circle cx="40" cy="50" r="22"/><circle cx="80" cy="50" r="22"/><circle cx="60" cy="38" r="22"/><circle cx="38" cy="82" r="22"/><circle cx="82" cy="82" r="22"/><circle cx="60" cy="70" r="30"/></g>`][b%7];
+  const eyes=[
+    `<circle cx="46" cy="58" r="11" fill="#fff"/><circle cx="74" cy="58" r="11" fill="#fff"/><circle cx="48" cy="60" r="5" fill="${K}"/><circle cx="76" cy="60" r="5" fill="${K}"/>`,
+    `<circle cx="60" cy="56" r="17" fill="#fff"/><circle cx="62" cy="58" r="8" fill="${K}"/><circle cx="65" cy="55" r="2.5" fill="#fff"/>`,
+    `<path d="M36 58q10 8 20 0M64 58q10 8 20 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
+    `<circle cx="46" cy="60" r="10" fill="#fff"/><circle cx="74" cy="60" r="10" fill="#fff"/><circle cx="48" cy="61" r="4.5" fill="${K}"/><circle cx="72" cy="61" r="4.5" fill="${K}"/><path d="M34 44l22 8M86 44l-22 8" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,
+    `<path d="M46 67l-9-9a5.5 5.5 0 0 1 9-6 5.5 5.5 0 0 1 9 6zM74 67l-9-9a5.5 5.5 0 0 1 9-6 5.5 5.5 0 0 1 9 6z" fill="#E8204E" stroke="${W}" stroke-width="1.5"/>`,
+    `<circle cx="45" cy="58" r="12" fill="#fff" stroke="${K}" stroke-width="4"/><circle cx="75" cy="58" r="12" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M57 58h6" stroke="${K}" stroke-width="4"/><circle cx="47" cy="59" r="4" fill="${K}"/><circle cx="73" cy="59" r="4" fill="${K}"/>`,
+    `<path id="st" d="M46 45l3.6 8 8.6.8-6.5 5.8 2 8.4-7.7-4.5-7.7 4.5 2-8.4-6.5-5.8 8.6-.8z" fill="#FFD23F" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M74 45l3.6 8 8.6.8-6.5 5.8 2 8.4-7.7-4.5-7.7 4.5 2-8.4-6.5-5.8 8.6-.8z" fill="#FFD23F" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`,
+    `<circle cx="44" cy="56" r="13" fill="#fff"/><circle cx="76" cy="60" r="8" fill="#fff"/><circle cx="40" cy="52" r="5" fill="${K}"/><circle cx="78" cy="62" r="4" fill="${K}"/>`][e%8];
+  const mouth=[
+    `<path d="M42 78h36q-2 16-18 16t-18-16z" fill="${K}"/><path d="M45 78h30v5H45z" fill="#fff"/>`,
+    `<path d="M44 80q16 12 32 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M56 86q0 12 7 12t7-10v-3z" fill="#FF7AA8" stroke="${K}" stroke-width="2"/>`,
+    `<path d="M60 79q-8-8-16-2-6 5-12 0 4 12 16 10 8-1 12-8 4 7 12 8 12 2 16-10-6 5-12 0-8-6-16 2z" fill="${K}"/><path d="M54 91q6 5 12 0" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+    `<ellipse cx="60" cy="86" rx="7" ry="9" fill="${K}"/>`,
+    `<rect x="42" y="78" width="36" height="14" rx="5" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M51 78v14M60 78v14M69 78v14M42 85h36" stroke="${K}" stroke-width="2"/>`,
+    `<path d="M42 80q18 10 36 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M49 84l3 9 3-8zM65 85l3 8 3-9z" fill="#fff" stroke="${K}" stroke-width="1.5"/>`,
+    `<path d="M48 86q14 4 26-6" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
+    `<path d="M40 76h40q0 22-20 22t-20-22z" fill="${K}"/><path d="M50 92q10-8 20 0-10 8-20 0z" fill="#FF7AA8"/>`][m%8];
+  const hat=["",
+    `<path d="M38 30l-4-22 14 12 12-16 12 16 14-12-4 22z" fill="#FFD23F" ${S}/><circle cx="60" cy="21" r="3.5" fill="#FF4D5E"/>`,
+    `<path d="M34 30a26 22 0 0 1 52 0z" fill="#FF4D5E" ${S}/><path d="M80 30h22q4 0 2-4-6-6-24-4z" fill="#C81E3A" ${S}/>`,
+    `<path d="M36 30L62 1l20 29z" fill="#6C3BFF" ${S}/><ellipse cx="59" cy="30" rx="32" ry="6" fill="#4A21C9" ${S}/><circle cx="61" cy="17" r="3" fill="#FFD23F"/>`,
+    `<path d="M42 31V21a10 10 0 0 1 4-18 12 12 0 0 1 28 0 10 10 0 0 1 4 18v10z" fill="#fff" ${S}/>`,
+    `<path d="M60 27V10" fill="none" ${S}/><circle cx="60" cy="8" r="6" fill="#FF4D5E" ${S}/>`,
+    `<path d="M60 30V18" fill="none" stroke="#2E9E4F" stroke-width="4"/><g fill="#FF7AC8" stroke="${K}" stroke-width="2"><circle cx="60" cy="5" r="5.5"/><circle cx="51" cy="11" r="5.5"/><circle cx="69" cy="11" r="5.5"/><circle cx="54" cy="20" r="5.5"/><circle cx="66" cy="20" r="5.5"/></g><circle cx="60" cy="13" r="4.5" fill="#FFD23F" stroke="${K}" stroke-width="2"/>`,
+    `<path d="M40 31a20 14 0 0 1 40 0z" fill="#5BC0FF" ${S}/><path d="M60 17V8" fill="none" ${S}/><path d="M38 7h44" stroke="#FFD23F" stroke-width="7" stroke-linecap="round"/><path d="M38 7h44" fill="none" stroke="${K}" stroke-width="1.5"/>`,
+    `<ellipse cx="60" cy="30" rx="44" ry="8" fill="#B5651D" ${S}/><path d="M40 30q0-24 12-22 8 4 16 0 12-2 12 22z" fill="#C9782B" ${S}/>`,
+    `<path d="M24 62V48a36 36 0 0 1 72 0v14" fill="none" stroke="${K}" stroke-width="6"/><rect x="14" y="54" width="15" height="26" rx="6" fill="#FF4D5E" ${S}/><rect x="91" y="54" width="15" height="26" rx="6" fill="#FF4D5E" ${S}/>`][h%10];
+  const acc=["",
+    `<path d="M60 104l-15-8v16zM60 104l15-8v16z" fill="#FF4D5E" ${S}/><circle cx="60" cy="104" r="4" fill="#FFD23F" ${S}/>`,
+    `<path d="M32 96q28 12 56 0v9q-28 12-56 0z" fill="#3DF5D0" ${S}/><path d="M68 108l8 10-12 1z" fill="#3DF5D0" ${S}/>`,
+    `<path d="M48 92l12 14 12-14" fill="none" stroke="#5BC0FF" stroke-width="5"/><circle cx="60" cy="108" r="8" fill="#FFD23F" ${S}/>`,
+    `<path d="M56 95h8l3 6-7 17-7-17z" fill="#5BC0FF" ${S}/>`,""][x%6];
+  const cape=x%6===5?`<path d="M32 56L6 114h108L88 56z" fill="#FF4D5E" ${S}/>`:"";
+  return `<svg class="av ${cls}" viewBox="-6 -6 132 132">${cape}${body(`fill="${W}" stroke="${W}" stroke-width="9" stroke-linejoin="round"`)}${body(`fill="${col}"`)}<ellipse cx="42" cy="40" rx="9" ry="5" fill="#fff" opacity=".28" transform="rotate(-24 42 40)"/>${eyes}${mouth}${acc}${hat}</svg>`;
+}
+
+/* ======================================================================
+   3) SON — bruitages et musique synthétisés (aucun fichier audio)
+   ====================================================================== */
+const AU={ctx:null,on:LS.get("pa_snd",true),seq:null,
+  init(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume();},
+  tone(f,d=.12,type="square",v=.06,t=0,to=0){if(!this.on||!this.ctx)return;const c=this.ctx,o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(c.destination);o.start(s);o.stop(s+d+.02);},
+  noise(d=.05,v=.04,t=0){if(!this.on||!this.ctx)return;const c=this.ctx,n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(c.destination);s.start(c.currentTime+t);},
+  sfx(n){this.init();const T=(...a)=>this.tone(...a);
+    if(n==="ok"){T(660,.09,"square",.05);T(990,.14,"square",.05,.07);}
+    else if(n==="ko"){T(180,.28,"sawtooth",.06,0,90);}
+    else if(n==="tap"){T(520,.04,"triangle",.05);}
+    else if(n==="beep"){T(440,.14,"square",.07);}
+    else if(n==="go"){T(880,.5,"square",.08);T(1320,.5,"square",.05);}
+    else if(n==="whoosh"){this.noise(.25,.05);T(200,.25,"sine",.04,0,900);}
+    else if(n==="pop"){T(300,.08,"sine",.07,0,800);}
+    else if(n==="end"){[523,392,330,262].forEach((f,i)=>T(f,.22,"square",.06,i*.14));}
+    else if(n==="win"){[523,659,784,1047,784,1047,1319].forEach((f,i)=>T(f,.2,"square",.06,i*.12));[262,330,392].forEach(f=>T(f,1,"triangle",.05,.84));}
+    else if(n==="drum"){for(let i=0;i<14;i++)this.noise(.05,.05,i*.07);}
+  },
+  music(mode){if(this.seq){clearInterval(this.seq);this.seq=null;}if(!mode||!this.on)return;this.init();if(!this.ctx)return;
+    const P={lobby:{bpm:104,bass:[0,,,0,,,7,,5,,,5,,,3,],arp:[12,,19,,15,,19,,17,,24,,20,,24,],root:110},
+             play:{bpm:138,bass:[0,,0,12,0,,0,10,3,,3,15,5,,5,7],arp:[12,15,19,24,19,15,12,15,15,19,22,27,17,20,24,29],root:98},
+             rush:{bpm:164,bass:[0,0,12,0,0,12,0,10,5,5,17,5,7,7,19,7],arp:[24,19,15,24,19,15,24,27,29,24,20,29,31,26,22,31],root:98}}[mode];
+    const c=this.ctx,step=60/P.bpm/4;let i=0,next=c.currentTime+.05;const hz=n=>P.root*Math.pow(2,n/12);
+    this.seq=setInterval(()=>{while(next<c.currentTime+.12){const t=next-c.currentTime,k=i%16;
+      if(P.bass[k]!=null)this.tone(hz(P.bass[k]),step*1.8,"sawtooth",.035,t);
+      if(P.arp[k]!=null)this.tone(hz(P.arp[k]),step*.9,"square",.018,t);
+      if(k%4===0)this.tone(120,.1,"sine",.09,t,40);if(k%4===2)this.noise(.03,.02,t);if(mode!=="lobby"&&k%8===4)this.noise(.09,.035,t);
+      i++;next+=step;}},25);}
+};
+
+/* ======================================================================
+   4) RÉSEAU — Supabase Realtime (Broadcast). Secours : onglets d'un même navigateur.
+   ====================================================================== */
+const Net=(()=>{let ch=null,bc=null,handler=null,mode="off";
+  const waitLib=()=>new Promise(r=>{let n=0;const t=setInterval(()=>{if(window.supabase||++n>35){clearInterval(t);r(!!window.supabase);}},100);});
+  async function open(code,h){handler=h;close();
+    if(CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_KEY&&await waitLib()){try{
+      const cl=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY,{realtime:{params:{eventsPerSecond:40}}});
+      ch=cl.channel(CONFIG.CHANNEL+code,{config:{broadcast:{self:false}}});
+      ch.on("broadcast",{event:"m"},p=>{if(handler)handler(p.payload);});
+      await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error("délai dépassé")),9000);ch.subscribe(st=>{if(st==="SUBSCRIBED"){clearTimeout(to);res();}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){clearTimeout(to);rej(new Error(st));}});});
+      mode="online";return mode;}catch(e){console.warn("Temps réel indisponible",e);ch=null;mode="error";}}
+    try{bc=new BroadcastChannel(CONFIG.CHANNEL+code);bc.onmessage=e=>{if(handler)handler(e.data);};if(mode!=="error")mode="local";}catch(e){}
+    return mode;}
+  function send(m){try{if(ch)ch.send({type:"broadcast",event:"m",payload:m});else if(bc)bc.postMessage(m);}catch(e){}}
+  function close(){try{if(ch)ch.unsubscribe();}catch(e){}try{if(bc)bc.close();}catch(e){}ch=bc=null;}
+  return{open,send,close,get mode(){return mode;}};})();
+function netBadge(){const m=Net.mode;return `<span class="net ${m}">${m==="online"?"● en ligne":m==="local"?"● mode test (même appareil)":"● hors ligne"}</span>`;}
+
+/* Confettis (podium, victoires) */
+function confetti(ms=3500,host=document.body){const cv=document.createElement("canvas");cv.className="confetti";host.appendChild(cv);const x=cv.getContext("2d");const W=cv.width=innerWidth,Hh=cv.height=innerHeight;
+  const C=["#FF4D5E","#FFD23F","#3DF5D0","#B892FF","#FFF6E5"];const ps=Array.from({length:160},()=>({x:Math.random()*W,y:-20-Math.random()*Hh*.6,vx:(Math.random()-.5)*4,vy:2+Math.random()*5,s:6+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[Math.floor(Math.random()*C.length)]}));
+  const t0=performance.now();(function f(t){x.clearRect(0,0,W,Hh);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();if(p.y>Hh+20&&t-t0<ms-900){p.y=-20;p.x=Math.random()*W;}}
+    if(t-t0<ms)requestAnimationFrame(f);else cv.remove();})(t0);}
+
+/* ======================================================================
+   BANQUE DE NOTIONS — Première STMG
+   Économie : chapitres 1 à 4 · Management, Gestion, Droit : chapitres 1 à 3
+   qcm : [question, BONNE réponse, 3 fausses]  (mélangées à l'affichage)
+   vf  : [affirmation, 1 = vrai / 0 = faux, explication]
+   def : [notion, définition]
+   cat : [consigne, [catégories], [éléments cat. 1], [éléments cat. 2], ...]
+   ord : [consigne, [étapes dans le BON ordre]]
+   ====================================================================== */
+const SUBJ={E:{n:"Économie",ic:"📈"},M:{n:"Management",ic:"🧭"},G:{n:"Gestion",ic:"⚙️"},D:{n:"Droit",ic:"⚖️"}};
+const CHAPS=[
+ ["E1","Les grandes questions économiques"],["E2","Créer et répartir la richesse"],["E3","L'affectation du revenu des ménages"],["E4","Le financement de l'économie"],
+ ["M1","Organiser l'action collective"],["M2","La diversité des organisations"],["M3","Les apports du management"],
+ ["G1","L'individu : personnalité, émotions, perception"],["G2","De l'individu à l'acteur : groupe et communication"],["G3","L'activité humaine : charge ou ressource ?"],
+ ["D1","Qu'est-ce que le droit ?"],["D2","Régler un litige"],["D3","Les personnes et leurs droits"]];
+
+const BANK={
+qcm:{
+E1:[
+ ["Quel agent économique a pour fonction principale de consommer ?","Les ménages","Les sociétés financières","Les administrations publiques","Les sociétés non financières"],
+ ["Des besoins illimités face à des ressources limitées : c'est le problème de…","la rareté","l'utilité","la monnaie","l'épargne"],
+ ["Tu renonces à un concert à 40 € pour t'acheter un jeu. Le concert est ton…","coût d'opportunité","coût marginal","revenu disponible","besoin de financement"],
+ ["L'utilité marginale d'une 4e part de pizza est en général…","plus faible que celle de la 3e","plus forte que celle de la 1re","égale à l'utilité totale","la même que celle de la 1re"],
+ ["Une entreprise rationnelle augmente sa production tant que…","la recette marginale dépasse le coût marginal","le coût marginal dépasse la recette marginale","son coût total continue d'augmenter","ses concurrents produisent davantage"],
+ ["L'enseignement dans un lycée public est un service…","non marchand","marchand","de production","financier"],
+ ["Quand la monnaie permet de comparer la valeur de deux biens, elle sert…","d'unité de compte","de réserve de valeur","d'intermédiaire des échanges","de facteur de production"],
+ ["Dans le circuit économique, les ménages fournissent aux entreprises…","du travail","des salaires","des biens de consommation","des subventions"],
+ ["Utilité totale de 1, 2 puis 3 cafés : 10, 18 puis 23. Utilité marginale du 3e café ?","5","23","8","13"],
+ ["La spécialisation des producteurs rend nécessaire…","l'échange","l'autoconsommation","la rareté","l'épargne"]],
+E2:[
+ ["Production vendue : 500 000 €. Consommations intermédiaires : 320 000 €. Valeur ajoutée ?","180 000 €","820 000 €","320 000 €","500 000 €"],
+ ["Lequel de ces éléments est une consommation intermédiaire ?","La farine achetée par un boulanger","Le four utilisé chaque jour par le boulanger","Le salaire versé au vendeur","L'impôt payé sur les bénéfices"],
+ ["10 salariés produisent 400 pièces par jour. Productivité par salarié ?","40 pièces","4 000 pièces","410 pièces","390 pièces"],
+ ["Le PIB se calcule à partir de la somme…","des valeurs ajoutées","des chiffres d'affaires","des salaires versés","des exportations"],
+ ["L'IDH complète le PIB en tenant compte…","de la santé et de l'éducation","du chômage et de l'inflation","de la dette et du déficit","des importations et exportations"],
+ ["Le revenu d'un artisan à son compte est un revenu…","mixte","du capital","de transfert","salarial"],
+ ["Remplacer des caissiers par des caisses automatiques illustre…","la substitution du capital au travail","la complémentarité des deux facteurs","une baisse de la productivité","une hausse du capital humain"],
+ ["Les dividendes versés aux actionnaires sont un revenu…","du capital","du travail","mixte","de transfert"],
+ ["Les connaissances et les compétences d'un salarié forment son…","capital humain","capital fixe","patrimoine financier","revenu primaire"],
+ ["La productivité passe de 50 à 55 unités par heure. Gain de productivité ?","10 %","5 %","55 %","110 %"]],
+E3:[
+ ["Revenu : 2 000 €. Consommation : 1 700 €. Propension moyenne à consommer ?","0,85","0,15","1,18","300"],
+ ["Le revenu passe de 2 000 à 2 200 €, la consommation de 1 800 à 1 950 €. Propension marginale à consommer ?","0,75","0,25","0,89","150"],
+ ["Revenu disponible : 2 500 €. Épargne : 250 €. Taux d'épargne ?","10 %","25 %","90 %","1 %"],
+ ["Les prix augmentent de 2 % et ton revenu de 2 %. Ton pouvoir d'achat…","reste stable","augmente de 2 %","augmente de 4 %","baisse de 2 %"],
+ ["L'indice des prix à la consommation mesure l'évolution…","du prix d'un panier de biens et services","du revenu moyen de l'ensemble des ménages","du patrimoine détenu par les ménages","de la production des entreprises"],
+ ["Un coefficient budgétaire, c'est…","la part d'un poste dans la consommation totale","le prix moyen d'un poste de dépense sur une année","la part du revenu qui n'est pas dépensée","la hausse annuelle d'un poste de dépense"],
+ ["Épargner par crainte du chômage, c'est une épargne…","de précaution","de spéculation","forcée","de transmission"],
+ ["Depuis 1960, la part de l'alimentation dans le budget des ménages a…","nettement baissé","nettement augmenté","très peu changé","doublé"],
+ ["Le patrimoine d'un ménage est…","un stock","un flux","un revenu","une dépense"],
+ ["Si la propension moyenne à consommer vaut 0,8, la propension moyenne à épargner vaut…","0,2","0,8","1,8","1,25"]],
+E4:[
+ ["Un agent dont les revenus dépassent les dépenses est à…","capacité de financement","besoin de financement","découvert bancaire","financement indirect"],
+ ["Financer un investissement avec ses propres bénéfices, c'est…","l'autofinancement","le financement direct","le financement indirect","l'émission d'obligations"],
+ ["Le financement indirect passe par…","les banques","la Bourse","les actionnaires","les obligations"],
+ ["Une action est…","un titre de propriété","un titre de créance","un crédit bancaire","un dépôt à terme"],
+ ["Le détenteur d'une obligation reçoit…","des intérêts","des dividendes","un droit de vote","une part des bénéfices"],
+ ["Sur le marché secondaire, l'argent d'un achat d'actions va…","à l'ancien propriétaire du titre","à l'entreprise qui a émis le titre","à la banque centrale européenne","à l'État, sous forme d'impôt"],
+ ["Quand la BCE relève son taux directeur, le crédit devient en général…","plus cher","moins cher","gratuit","interdit"],
+ ["Une entreprise émet de nouvelles actions pour se financer : c'est le marché…","primaire","secondaire","monétaire","des changes"],
+ ["Quel est l'inconvénient principal de l'emprunt bancaire ?","Il faut payer des intérêts","Il fait entrer des actionnaires","Il est réservé aux ménages","Il empêche tout investissement"],
+ ["Un jeune couple emprunte pour acheter son logement. Il est à…","besoin de financement","capacité de financement","autofinancement","financement direct"]],
+M1:[
+ ["Une action collective, c'est une action menée…","par plusieurs personnes vers un but commun","par un dirigeant seul, pour son entreprise","par l'État, sans l'accord des citoyens","par un individu, pour son intérêt propre"],
+ ["Qu'est-ce qui transforme un simple groupe en organisation ?","Un but commun et une répartition des tâches","Un nombre de membres supérieur à dix","La recherche obligatoire d'un bénéfice annuel","Le fait d'avoir un local et un logo"],
+ ["Pourquoi s'organiser à plusieurs ?","Pour réussir ce qu'on ne peut pas faire seul","Pour supprimer toute forme de règle","Pour se passer d'objectifs communs","Pour que chacun travaille seul dans son propre coin"],
+ ["Le brevet détenu par une entreprise est une ressource…","immatérielle","matérielle","financière","humaine"],
+ ["La coordination dans une organisation sert à…","faire converger le travail de chacun","augmenter chaque année le salaire des dirigeants","réduire le nombre de clients","remplacer les objectifs fixés"],
+ ["Des supporters qui se croisent par hasard dans la rue forment…","un simple regroupement","une organisation","une entreprise","une association"],
+ ["La division du travail consiste à…","répartir les tâches entre les membres","licencier une partie des salariés","partager les bénéfices entre associés","fusionner deux services voisins"],
+ ["La finalité d'une organisation, c'est…","sa raison d'être","son chiffre d'affaires","son organigramme","son règlement intérieur"],
+ ["Les locaux et les machines sont des ressources…","matérielles","immatérielles","humaines","financières"],
+ ["Qu'est-ce qui permet à chacun de savoir quoi faire dans l'organisation ?","La répartition des rôles","Le montant du capital","Le nombre de concurrents","L'ancienneté du dirigeant"]],
+M2:[
+ ["Quelle est la finalité première d'une entreprise privée ?","Réaliser un profit","Assurer un service public","Défendre une cause","Collecter l'impôt"],
+ ["Une organisation publique poursuit avant tout…","l'intérêt général","l'intérêt de ses actionnaires","l'intérêt de ses adhérents","le profit maximal"],
+ ["Une association loi 1901 a un but…","non lucratif","lucratif","fiscal","commercial"],
+ ["Une entreprise de 120 salariés est…","une PME","une microentreprise","une ETI","une grande entreprise"],
+ ["Les organisations publiques sont surtout financées par…","les prélèvements obligatoires","les dons du grand public","la vente de leurs actions","les cotisations de leurs adhérents"],
+ ["Une ONG humanitaire appartient…","aux organisations de la société civile","aux organisations publiques d'État","aux entreprises privées du secteur marchand","aux collectivités territoriales"],
+ ["Une région ou une commune est…","une collectivité territoriale","une association déclarée","une entreprise publique","une fondation privée"],
+ ["Quelle ressource est typique d'une association ?","Les cotisations des adhérents","Les dividendes des actionnaires","Les impôts locaux","L'émission d'obligations"],
+ ["Une microentreprise emploie moins de…","10 salariés","50 salariés","250 salariés","5 000 salariés"],
+ ["Une coopérative ou une mutuelle relève…","de l'économie sociale et solidaire","de l'administration centrale d'État","du secteur public hospitalier","des collectivités territoriales"]],
+M3:[
+ ["Manager une organisation, c'est notamment…","fixer des objectifs et contrôler les résultats","produire soi-même tous les biens vendus","supprimer toutes les règles pour aller encore plus vite","décider seul, sans jamais rien mesurer"],
+ ["Décider de s'implanter sur un nouveau continent est une décision…","stratégique","opérationnelle","courante","réversible"],
+ ["Réorganiser le planning de la semaine est une décision…","opérationnelle","stratégique","irréversible","de long terme"],
+ ["Être efficace, c'est…","atteindre les objectifs fixés","dépenser le moins possible","travailler le plus vite possible","employer beaucoup de salariés"],
+ ["Être efficient, c'est…","atteindre l'objectif en économisant les moyens","atteindre l'objectif fixé, quel qu'en soit le coût","fixer des objectifs toujours plus élevés","contrôler en permanence chaque salarié"],
+ ["Qui prend en général les décisions stratégiques ?","La direction générale","Les chefs d'équipe","Les clients","Les fournisseurs"],
+ ["Comparer les résultats aux objectifs, c'est la fonction de…","contrôle","production","recrutement","communication"],
+ ["Un objectif bien formulé est…","chiffré et daté","vague et permanent","secret et oral","identique chaque année"],
+ ["Le management opérationnel s'inscrit plutôt dans…","le court terme","le très long terme","l'irréversible","le choix des finalités"],
+ ["Un écart apparaît entre le résultat et l'objectif. Le manager doit…","décider d'actions correctives","ignorer l'indicateur concerné","changer aussitôt de finalité","supprimer tout contrôle"]],
+G1:[
+ ["La personnalité désigne…","des caractéristiques stables d'un individu","une réaction brève et intense à un événement","un comportement imposé par le groupe","une compétence acquise en formation"],
+ ["Une émotion est…","une réaction brève et intense","un trait durable du caractère","une règle de l'organisation","une opinion mûrement réfléchie"],
+ ["La perception, c'est…","la façon dont on interprète la réalité","la réalité telle qu'elle est vraiment","le salaire que l'on reçoit chaque mois","le diplôme que l'on a obtenu"],
+ ["Juger quelqu'un globalement à partir d'un seul détail positif, c'est…","l'effet de halo","l'efficience","la motivation","la qualification"],
+ ["Contrairement à l'attitude, le comportement est…","observable","invisible","inné","permanent"],
+ ["« Tous les jeunes sont accros aux écrans » est…","un stéréotype","une émotion","une compétence","un comportement"],
+ ["Une attitude est…","une disposition à réagir d'une certaine façon","un geste que tout le monde peut observer","une émotion qui ne dure qu'une seconde","une caractéristique physique propre à la personne"],
+ ["Laquelle de ces propositions est une émotion ?","La colère","La ponctualité","L'extraversion","La rigueur"],
+ ["Deux salariés vivent la même réunion et en gardent un souvenir opposé. Cela s'explique par…","la perception","la rémunération","la qualification","l'organigramme"],
+ ["Lequel est un trait de personnalité ?","Être consciencieux","Être surpris par une annonce","Arriver en retard lundi","Avoir peur avant un exposé"]],
+G2:[
+ ["Dans un schéma de communication, le retour du récepteur s'appelle…","le feedback","le canal","le bruit","le codage"],
+ ["Les gestes et le regard relèvent de la communication…","non verbale","verbale","écrite","formelle"],
+ ["Un groupe créé par l'organisation (un service, une équipe projet) est un groupe…","formel","informel","amical","spontané"],
+ ["Des collègues qui déjeunent ensemble par affinité forment un groupe…","informel","formel","hiérarchique","projet"],
+ ["Ce qui perturbe la transmission d'un message s'appelle…","un bruit","un feedback","un canal","un récepteur"],
+ ["Le leader est celui qui…","influence le groupe et l'entraîne","touche le plus gros salaire","rédige seul tout le règlement intérieur","travaille seul dans son bureau"],
+ ["L'image d'une personne construite par ses traces en ligne est…","son identité numérique","sa qualification","son statut juridique","sa personnalité"],
+ ["Une note de service est une communication…","interne et formelle","externe et informelle","interne et informelle","externe et commerciale"],
+ ["Les règles implicites partagées par les membres d'un groupe sont…","des normes","des émotions","des canaux","des salaires"],
+ ["Le moyen par lequel passe le message s'appelle…","le canal","le feedback","le codage","le récepteur"]],
+G3:[
+ ["Salaire brut : 2 000 €. Cotisations salariales : 440 €. Salaire net ?","1 560 €","2 440 €","2 000 €","440 €"],
+ ["Le coût du travail pour l'employeur correspond au…","salaire brut + cotisations patronales","salaire net − cotisations salariales versées","salaire net versé au salarié","salaire brut − impôt sur le revenu"],
+ ["Savoir travailler en équipe est…","un savoir-être","un savoir","un diplôme","une qualification"],
+ ["La qualification est attestée par…","un diplôme ou un titre reconnu","le caractère du salarié","l'ambiance dans l'équipe","la taille de l'entreprise qui l'emploie"],
+ ["Selon Maslow, quels besoins se situent à la base de la pyramide ?","Les besoins physiologiques","Les besoins d'estime","Les besoins d'accomplissement","Les besoins d'appartenance"],
+ ["Une prime sur objectifs est une rémunération…","variable","fixe","en nature","différée"],
+ ["Voir le salarié comme une ressource, c'est surtout…","investir dans ses compétences","réduire son salaire","limiter sa formation","supprimer son poste"],
+ ["La formation professionnelle permet de…","développer les compétences","baisser la qualification","supprimer la motivation","réduire le capital humain"],
+ ["Un fort absentéisme révèle souvent…","de mauvaises conditions de travail","une motivation très élevée des équipes","un excès de formation","une hausse des compétences"],
+ ["La masse salariale, c'est…","le total des rémunérations versées","le nombre total de salariés","le salaire moyen d'un cadre de l'organisation","le salaire du seul dirigeant"]],
+D1:[
+ ["Qui vote la loi en France ?","Le Parlement","Le Gouvernement","Le Conseil constitutionnel","Les juges"],
+ ["Au sommet de la hiérarchie des normes en France, on trouve…","la Constitution","la loi","le décret","le contrat"],
+ ["Un décret est pris par…","le pouvoir exécutif","le Parlement","les tribunaux","les citoyens"],
+ ["La règle de droit est dite générale parce qu'elle…","vise une situation, pas une personne nommée","ne s'applique qu'aux personnes majeures","est votée à nouveau chaque année par les députés","peut être écartée d'un commun accord"],
+ ["Ce qui distingue la règle de droit d'une règle morale, c'est…","la sanction par l'autorité publique","son ancienneté dans la société","le nombre total de personnes concernées","son caractère purement religieux"],
+ ["L'ensemble des décisions rendues par les tribunaux forme…","la jurisprudence","la doctrine","la coutume","la Constitution"],
+ ["Qui contrôle la conformité des lois à la Constitution ?","Le Conseil constitutionnel","Le Sénat","La Cour de cassation","Le Premier ministre"],
+ ["Dans la hiérarchie des normes, une norme inférieure doit…","respecter la norme supérieure","abroger la norme supérieure","ignorer la norme supérieure","précéder la norme supérieure"],
+ ["Laquelle est une fonction du droit ?","Pacifier les relations sociales","Garantir un profit à chacun","Interdire tout désaccord","Remplacer la morale"],
+ ["Un règlement de l'Union européenne…","s'applique directement dans les États membres","ne concerne que les institutions européennes elles-mêmes","doit être approuvé par chaque maire","est inférieur à un arrêté municipal"]],
+D2:[
+ ["Celui qui saisit le juge s'appelle…","le demandeur","le défendeur","le procureur","le greffier"],
+ ["En principe, qui doit prouver ce qu'il affirme ?","Le demandeur","Le défendeur","Le juge","Le témoin"],
+ ["Un litige entre un salarié et son employeur relève…","du conseil de prud'hommes","du tribunal de commerce","du tribunal de police","de la cour d'assises"],
+ ["Un délit est jugé par…","le tribunal correctionnel","le tribunal de police","la cour d'assises","le conseil de prud'hommes"],
+ ["La Cour de cassation vérifie…","la bonne application du droit","les faits une troisième fois","le montant des impôts dus","la conformité à la Constitution"],
+ ["Un acte rédigé par un notaire est un acte…","authentique","sous signature privée","unilatéral","amiable"],
+ ["Faire intervenir un tiers pour aider les parties à trouver un accord, c'est…","la médiation","la cassation","l'appel","la plaidoirie"],
+ ["Pour un accident (fait juridique), la preuve est…","libre","forcément écrite","impossible","réservée au notaire"],
+ ["Le principe du contradictoire garantit que chaque partie…","peut discuter les arguments adverses","gagne au moins une partie du procès","choisit elle-même son propre juge","est dispensée d'apporter la moindre preuve"],
+ ["Contester un jugement devant une juridiction supérieure, c'est…","faire appel","transiger","porter plainte","se constituer partie civile"]],
+D3:[
+ ["La personnalité juridique, c'est l'aptitude à…","être titulaire de droits et d'obligations","exercer un métier réglementé par la loi française","voter aux élections nationales","diriger une société commerciale"],
+ ["Une société commerciale acquiert la personnalité juridique par…","son immatriculation au RCS","l'embauche d'un salarié","sa première vente","l'ouverture d'un site web"],
+ ["Une association, une société ou une commune sont des personnes…","morales","physiques","incapables","mineures"],
+ ["La capacité d'exercice, c'est le pouvoir…","d'exercer soi-même ses droits","d'être titulaire de droits","de représenter un mineur","de créer une société"],
+ ["En France, la majorité est fixée à…","18 ans","16 ans","21 ans","15 ans"],
+ ["Le régime de protection le plus lourd pour un majeur est…","la tutelle","la curatelle","la sauvegarde de justice","l'émancipation"],
+ ["Le patrimoine d'une personne comprend…","ses biens et ses dettes","seulement ses biens","seulement son salaire","ses qualités morales"],
+ ["Le droit au respect de la vie privée est un droit…","extrapatrimonial","patrimonial","réel","de créance"],
+ ["L'équivalent du domicile pour une société est…","le siège social","la dénomination","le capital social","l'objet social"],
+ ["La personnalité juridique d'une personne physique prend fin…","au décès","à la retraite","à la majorité","au mariage"]]
+},
+
+vf:{
+E1:[
+ ["Une association caritative fait partie des institutions sans but lucratif au service des ménages.",1,"Les ISBLSM regroupent associations, syndicats, partis…"],
+ ["Un bien de production est détruit dès sa première utilisation.",0,"Il sert plusieurs fois : une machine, un camion…"],
+ ["L'air que l'on respire est un bien économique.",0,"Il est disponible en abondance : c'est un bien libre."],
+ ["Le coût d'opportunité correspond à ce à quoi l'on renonce en faisant un choix.",1,"C'est la meilleure option abandonnée."],
+ ["L'utilité marginale augmente à chaque unité consommée en plus.",0,"Elle décroît : chaque unité supplémentaire satisfait moins."],
+ ["Garder des billets pour un achat futur illustre la fonction de réserve de valeur.",1,"La monnaie conserve du pouvoir d'achat dans le temps."],
+ ["Les banques et les assurances sont des sociétés non financières.",0,"Ce sont des sociétés financières."],
+ ["Si le coût marginal dépasse la recette marginale, produire une unité de plus augmente le profit.",0,"Cette unité coûte plus qu'elle ne rapporte."],
+ ["Le troc exige que chacun veuille exactement ce que l'autre propose.",1,"C'est la double coïncidence des besoins."],
+ ["Un smartphone acheté par un ménage est un bien de production.",0,"Il satisfait directement un besoin : bien de consommation."]],
+E2:[
+ ["Les salaires font partie des consommations intermédiaires.",0,"Les salaires sont payés grâce à la valeur ajoutée."],
+ ["Valeur ajoutée = production − consommations intermédiaires.",1,"C'est la richesse réellement créée."],
+ ["Le PIB prend en compte le ménage que l'on fait chez soi.",0,"Le travail domestique n'est pas mesuré par le PIB."],
+ ["Un gain de productivité, c'est produire plus avec la même quantité de facteurs.",1,"La combinaison productive devient plus efficace."],
+ ["Une machine-outil fait partie du facteur capital.",1,"C'est du capital fixe."],
+ ["L'investissement permet d'accumuler du capital.",1,"Il augmente les capacités de production."],
+ ["La valeur ajoutée est partagée uniquement entre les salariés.",0,"Elle rémunère aussi l'entreprise, les prêteurs et l'État."],
+ ["Le loyer perçu par un propriétaire est un revenu du travail.",0,"C'est un revenu du capital (de la propriété)."],
+ ["La production non marchande des administrations est comptée dans le PIB.",1,"Elle est évaluée à son coût de production."],
+ ["La productivité est une variation, le gain de productivité est un niveau.",0,"C'est l'inverse : niveau, puis variation."]],
+E3:[
+ ["Revenu disponible = consommation + épargne.",1,"Ce qui n'est pas consommé est épargné."],
+ ["La propension marginale rapporte une variation à une variation.",1,"ΔC ÷ ΔR."],
+ ["Si mon salaire augmente, mon pouvoir d'achat augmente forcément.",0,"Tout dépend de l'évolution des prix."],
+ ["L'épargne est un flux qui alimente le patrimoine, qui est un stock.",1,"Le flux s'accumule dans le stock."],
+ ["Quand le revenu augmente, la part consacrée à l'alimentation a tendance à baisser.",1,"C'est ce que montrent les coefficients budgétaires."],
+ ["L'indice des prix suit le prix d'un seul produit de référence.",0,"Il suit tout un panier de biens et services."],
+ ["Un taux d'intérêt élevé décourage l'épargne.",0,"Au contraire : placer son argent rapporte davantage."],
+ ["Le logement est un poste mineur dans le budget des ménages français.",0,"C'est le premier poste de dépense."],
+ ["Le pouvoir d'achat augmente quand les prix montent plus vite que les revenus.",0,"Dans ce cas, il diminue."],
+ ["Hériter d'un appartement n'a aucun effet sur le patrimoine.",0,"Le patrimoine grandit par l'épargne et par l'héritage."]],
+E4:[
+ ["Les ménages sont toujours à capacité de financement.",0,"Un ménage qui emprunte est à besoin de financement."],
+ ["Une obligation fait de son détenteur un créancier de l'entreprise.",1,"C'est un titre de créance."],
+ ["Le marché secondaire apporte de l'argent frais à l'entreprise.",0,"L'argent va à l'ancien détenteur du titre."],
+ ["L'autofinancement évite de payer des intérêts.",1,"L'entreprise utilise ses propres ressources."],
+ ["En accordant un crédit, la banque fait du financement indirect.",1,"Elle sert d'intermédiaire."],
+ ["L'actionnaire est un simple créancier de l'entreprise.",0,"Il en est copropriétaire : l'action est un titre de propriété."],
+ ["Le taux directeur est fixé par chaque banque commerciale.",0,"Il est fixé par la banque centrale."],
+ ["Une entreprise qui émet des obligations fait appel au financement direct.",1,"Elle se finance sur le marché financier."],
+ ["Un dividende est garanti chaque année à l'actionnaire.",0,"Il dépend des bénéfices et de la décision de l'entreprise."],
+ ["La Bourse permet d'échanger des titres déjà émis.",1,"C'est le marché secondaire."]],
+M1:[
+ ["Une organisation réunit des personnes autour d'un objectif commun.",1,"C'est sa première caractéristique."],
+ ["Toutes les organisations cherchent à faire du profit.",0,"Associations et organisations publiques ont d'autres finalités."],
+ ["Une file d'attente au cinéma est une organisation.",0,"Pas de but commun, ni de répartition des tâches."],
+ ["S'organiser permet de mettre des ressources en commun.",1,"On dépasse ainsi les limites individuelles."],
+ ["Les compétences des salariés sont une ressource financière.",0,"Ce sont des ressources humaines."],
+ ["La coordination est inutile si chacun est compétent.",0,"Sans coordination, les efforts ne convergent pas."],
+ ["Un club de sport avec un bureau, des règles et un but est une organisation.",1,"Il est structuré et durable."],
+ ["La réputation d'une marque est une ressource matérielle.",0,"C'est une ressource immatérielle."],
+ ["Une organisation disparaît dès qu'un de ses membres la quitte.",0,"Elle s'inscrit dans la durée et survit aux départs."],
+ ["Répartir les tâches permet de gagner en efficacité.",1,"C'est l'intérêt de la division du travail."]],
+M2:[
+ ["Une association peut employer des salariés.",1,"Beaucoup d'associations sont employeuses."],
+ ["Une association a l'interdiction de dégager des excédents.",0,"Elle peut en faire, mais ne les distribue pas à ses membres."],
+ ["Un syndicat est une organisation publique.",0,"Il relève de la société civile, comme les associations."],
+ ["Un hôpital public est une organisation publique.",1,"Il assure une mission de service public."],
+ ["Une ETI compte moins de 10 salariés.",0,"Une ETI emploie de 250 à 4 999 salariés."],
+ ["Les entreprises produisent surtout des services non marchands.",0,"Elles vendent leur production sur un marché."],
+ ["Les bénévoles sont une ressource importante des associations.",1,"Ils donnent de leur temps sans être payés."],
+ ["Un service public doit être accessible à tous de façon égale.",1,"C'est le principe d'égalité."],
+ ["Une entreprise publique est détenue majoritairement par des actionnaires privés.",0,"Elle est contrôlée par l'État ou une collectivité."],
+ ["La taille d'une entreprise s'apprécie notamment par son effectif.",1,"Et aussi par son chiffre d'affaires."]],
+M3:[
+ ["Le management concerne aussi les associations et les organisations publiques.",1,"Toute organisation doit être pilotée."],
+ ["Une décision stratégique engage l'organisation sur le long terme.",1,"Elle est difficilement réversible."],
+ ["Une décision opérationnelle est difficile à corriger.",0,"Elle est courante et facilement réversible."],
+ ["On peut être efficace sans être efficient.",1,"Atteindre l'objectif en gaspillant des moyens."],
+ ["Animer une équipe fait partie des missions du manager.",1,"Il motive et mobilise."],
+ ["Contrôler consiste uniquement à sanctionner les salariés.",0,"C'est mesurer les écarts pour corriger."],
+ ["La performance se mesure à l'aide d'indicateurs.",1,"Ils sont souvent réunis dans un tableau de bord."],
+ ["Fixer des objectifs est inutile dans une petite organisation.",0,"Toute action collective a besoin d'un cap."],
+ ["Le management stratégique relève surtout des chefs d'équipe.",0,"Il relève de la direction générale."],
+ ["Allouer des ressources, c'est comparer les résultats aux objectifs.",0,"Ça, c'est contrôler. Allouer, c'est répartir les moyens."]],
+G1:[
+ ["La personnalité change d'heure en heure.",0,"Elle est relativement stable dans le temps."],
+ ["Les émotions influencent les comportements au travail.",1,"Peur, joie ou colère orientent nos réactions."],
+ ["Deux personnes perçoivent toujours une situation de la même façon.",0,"Chacun interprète selon son vécu."],
+ ["Un comportement peut être observé par les autres.",1,"C'est une manière d'agir visible."],
+ ["Un stéréotype est une croyance généralisée sur un groupe.",1,"Il simplifie et peut fausser le jugement."],
+ ["L'attitude est directement visible.",0,"On la déduit des comportements."],
+ ["La joie et la peur sont des traits de personnalité.",0,"Ce sont des émotions : brèves et intenses."],
+ ["La perception dépend de notre vécu et de nos valeurs.",1,"Elle est subjective."],
+ ["L'extraversion est une émotion.",0,"C'est un trait de personnalité."],
+ ["Une attitude peut évoluer avec l'expérience.",1,"Elle est durable, mais pas figée."]],
+G2:[
+ ["On peut communiquer sans prononcer un mot.",1,"C'est la communication non verbale."],
+ ["Le feedback permet de vérifier que le message est compris.",1,"C'est le retour du récepteur."],
+ ["Un groupe informel apparaît dans l'organigramme.",0,"Il naît spontanément, par affinité."],
+ ["Un conflit peut parfois faire émerger de nouvelles idées.",1,"Bien géré, il peut être constructif."],
+ ["L'e-réputation dépend uniquement de ce que l'on publie soi-même.",0,"Elle dépend aussi de ce que les autres publient."],
+ ["Un individu devient acteur quand il agit et interagit dans l'organisation.",1,"Il dispose d'une marge de manœuvre."],
+ ["Le leader est toujours le supérieur hiérarchique.",0,"Le leadership peut être informel."],
+ ["Un courriel professionnel est un canal de communication écrite.",1,"Le canal est le support du message."],
+ ["Appartenir à un groupe n'influence jamais le comportement.",0,"Le groupe transmet ses normes."],
+ ["Une publicité télévisée est de la communication interne.",0,"Elle vise un public extérieur : communication externe."]],
+G3:[
+ ["Le salaire net est supérieur au salaire brut.",0,"Net = brut − cotisations salariales."],
+ ["Une compétence combine savoirs, savoir-faire et savoir-être.",1,"Elle se mobilise en situation de travail."],
+ ["La motivation dépend uniquement du salaire.",0,"Reconnaissance, intérêt du travail, ambiance comptent aussi."],
+ ["Les cotisations patronales s'ajoutent au salaire brut dans le coût du travail.",1,"Coût total = brut + cotisations patronales."],
+ ["Maîtriser un tableur est un savoir-être.",0,"C'est une maîtrise pratique : un savoir-faire."],
+ ["Former ses salariés est un investissement dans le capital humain.",1,"Les compétences augmentent."],
+ ["Les conditions de travail n'ont aucun effet sur la performance.",0,"Elles jouent sur la motivation et l'absentéisme."],
+ ["La qualification est reconnue officiellement, par un diplôme par exemple.",1,"Elle est attachée à la personne ou au poste."],
+ ["Le besoin de sécurité est au sommet de la pyramide de Maslow.",0,"Au sommet : le besoin d'accomplissement."],
+ ["Le travail représente à la fois un coût et une source de valeur.",1,"Charge ET ressource pour l'organisation."]],
+D1:[
+ ["Nul n'est censé ignorer la loi.",1,"On ne peut pas invoquer son ignorance pour y échapper."],
+ ["La règle de droit ne s'applique qu'aux personnes qui l'acceptent.",0,"Elle est obligatoire pour tous."],
+ ["Un arrêté municipal est supérieur à la loi.",0,"Il doit respecter la loi."],
+ ["La Constitution de la Ve République date de 1958.",1,"Elle a été adoptée le 4 octobre 1958."],
+ ["Dans un État de droit, l'État lui-même est soumis au droit.",1,"La puissance publique respecte les règles."],
+ ["La politesse est une règle de droit.",0,"Aucune sanction de l'autorité publique."],
+ ["Les traités internationaux ont une valeur supérieure à celle des lois.",1,"Article 55 de la Constitution."],
+ ["Un contrat crée des obligations pour toute la population.",0,"Seulement entre les parties qui l'ont conclu."],
+ ["La loi est votée par le Gouvernement.",0,"Elle est votée par le Parlement."],
+ ["La règle de droit est impersonnelle : elle ne désigne personne en particulier.",1,"Elle vise des situations."]],
+D2:[
+ ["Le défendeur est celui contre qui l'action en justice est engagée.",1,"Il se défend face au demandeur."],
+ ["Un litige doit obligatoirement être réglé par un juge.",0,"Un accord amiable est possible."],
+ ["Un crime est jugé par le tribunal de police.",0,"Le tribunal de police juge les contraventions."],
+ ["Un contrat de vente est un acte juridique.",1,"Ses effets de droit sont voulus."],
+ ["La Cour de cassation rejuge entièrement les faits.",0,"Elle ne juge que l'application du droit."],
+ ["Le tribunal de commerce juge les litiges entre salariés et employeurs.",0,"C'est le rôle du conseil de prud'hommes."],
+ ["Un témoignage peut servir de preuve pour un fait juridique.",1,"La preuve des faits juridiques est libre."],
+ ["La victime d'une infraction peut se constituer partie civile.",1,"Elle demande ainsi réparation de son préjudice."],
+ ["Le juge peut refuser de juger parce que la loi est obscure.",0,"Ce serait un déni de justice."],
+ ["Les prétentions sont ce que chaque partie demande au juge.",1,"Elles délimitent le litige."]],
+D3:[
+ ["Un animal possède la personnalité juridique.",0,"Seules les personnes physiques et morales l'ont."],
+ ["Un mineur non émancipé est frappé d'une incapacité d'exercice.",1,"Ses parents le représentent."],
+ ["Toute personne a un patrimoine, même s'il ne contient que des dettes.",1,"Le patrimoine est lié à la personne."],
+ ["Une société possède un patrimoine distinct de celui de ses associés.",1,"C'est un effet de la personnalité morale."],
+ ["Les droits extrapatrimoniaux peuvent être vendus.",0,"Ils sont hors commerce : incessibles."],
+ ["Sous curatelle, la personne est assistée pour les actes importants.",1,"Elle n'est pas représentée, mais assistée."],
+ ["La personnalité juridique s'acquiert à 18 ans.",0,"Elle s'acquiert dès la naissance."],
+ ["Un mineur peut être émancipé à partir de 12 ans.",0,"L'émancipation est possible à partir de 16 ans."],
+ ["Le nom de famille est un élément d'identification de la personne physique.",1,"Avec le domicile et la nationalité."],
+ ["Une créance fait partie du passif du patrimoine.",0,"C'est un élément d'actif ; les dettes forment le passif."]]
+},
+
+def:{
+E1:[["rareté","Situation où les ressources ne suffisent pas à satisfaire tous les besoins"],["ménage","Agent économique dont la fonction principale est de consommer"],["coût d'opportunité","Valeur de la meilleure option à laquelle on renonce en faisant un choix"],["utilité marginale","Satisfaction apportée par la dernière unité consommée d'un bien"],["coût marginal","Coût de production d'une unité supplémentaire"],["spécialisation","Fait de se concentrer sur la production pour laquelle on est le plus efficace"],["monnaie","Instrument accepté par tous pour payer, compter et conserver de la valeur"],["troc","Échange direct d'un bien contre un autre, sans intermédiaire"],["arbitrage","Choix entre plusieurs usages possibles d'une ressource limitée"],["service","Produit immatériel, consommé au moment même où il est fourni"]],
+E2:[["valeur ajoutée","Richesse réellement créée : production moins consommations intermédiaires"],["productivité","Rapport entre la quantité produite et les facteurs utilisés"],["investissement","Achat de biens durables servant à produire pendant plus d'un an"],["capital humain","Ensemble des savoirs et savoir-faire accumulés par une personne"],["salaire","Revenu versé en échange du facteur travail"],["dividende","Part du bénéfice versée aux actionnaires"],["revenu mixte","Rémunération de l'entrepreneur individuel, mêlant travail et capital"],["consommation intermédiaire","Biens et services détruits ou transformés pendant la production"],["produit intérieur brut","Somme des valeurs ajoutées créées sur le territoire en un an"],["prélèvements obligatoires","Impôts et cotisations sociales versés aux administrations publiques"]],
+E3:[["épargne","Partie du revenu disponible qui n'est pas consommée"],["pouvoir d'achat","Quantité de biens et services qu'un revenu permet d'acquérir"],["patrimoine","Ensemble des biens et avoirs possédés à un moment donné"],["inflation","Hausse générale et durable des prix"],["coefficient budgétaire","Part d'un poste de dépense dans la consommation totale d'un ménage"],["indice des prix","Indicateur qui suit le coût d'un panier fixe de biens et services"],["propension à consommer","Part du revenu consacrée à la consommation"],["taux d'épargne","Rapport entre l'argent mis de côté et le revenu disponible"],["prix relatif","Prix d'un bien comparé à celui des autres biens"],["revenu disponible","Somme dont dispose un ménage pour consommer ou épargner"]],
+E4:[["autofinancement","Financement d'un projet grâce à ses propres ressources"],["action","Titre de propriété d'une part du capital d'une société"],["obligation","Titre de créance qui rapporte des intérêts à son détenteur"],["emprunt","Somme obtenue d'un prêteur, à rembourser avec des intérêts"],["taux directeur","Taux fixé par la banque centrale, qui influence le coût du crédit"],["marché primaire","Marché où sont vendus les titres nouvellement émis"],["marché secondaire","Marché où s'échangent les titres déjà émis"],["banque centrale","Institution qui pilote la monnaie et les taux d'une zone"],["intérêt","Rémunération versée au prêteur en échange de l'argent prêté"],["capacité de financement","Situation d'un agent dont les ressources dépassent les dépenses"]],
+M1:[["organisation","Groupe structuré de personnes qui coopèrent pour atteindre un but commun"],["action collective","Action menée à plusieurs pour atteindre un objectif partagé"],["coordination","Fait d'harmoniser le travail de chacun pour atteindre le but fixé"],["finalité","Raison d'être d'une organisation, ce pour quoi elle existe"],["ressources","Moyens humains, matériels, financiers ou immatériels mobilisés"],["division du travail","Répartition des tâches entre les membres d'un groupe"],["objectif","Résultat précis à atteindre, souvent chiffré et daté"],["synergie","Effet du travail en commun : le tout vaut plus que la somme des parties"],["organigramme","Schéma qui représente la structure et les liens hiérarchiques"],["procédure","Règle écrite décrivant la manière d'effectuer une tâche"]],
+M2:[["entreprise","Organisation qui vend des biens ou des services pour réaliser un profit"],["association","Groupement de personnes à but non lucratif, régi par la loi de 1901"],["service public","Activité d'intérêt général assurée ou contrôlée par une personne publique"],["intérêt général","Ce qui profite à l'ensemble de la société et non à quelques-uns"],["collectivité territoriale","Commune, département ou région qui s'administre librement"],["syndicat","Organisation qui défend les intérêts professionnels de ses membres"],["bénévole","Personne qui donne de son temps sans être rémunérée"],["subvention","Aide financière versée par une personne publique, sans contrepartie directe"],["lucratif","Se dit d'un but tourné vers la recherche du profit"],["mutuelle","Organisme sans but de profit qui protège ses adhérents contre des risques"]],
+M3:[["management","Art de conduire une organisation vers ses objectifs avec ses ressources"],["efficacité","Capacité à atteindre les objectifs fixés"],["efficience","Capacité à atteindre un objectif en utilisant le moins de moyens possible"],["performance","Degré de réussite d'une organisation au regard de ses objectifs"],["stratégie","Ensemble des grandes orientations qui engagent l'avenir de l'organisation"],["indicateur","Donnée chiffrée qui permet de suivre un résultat"],["contrôle","Comparaison des résultats obtenus avec les objectifs fixés"],["manager","Personne qui anime une équipe et pilote son activité"],["décision opérationnelle","Choix courant, de court terme, pris pour le fonctionnement quotidien"],["tableau de bord","Outil qui regroupe les principales données de suivi d'une activité"]],
+G1:[["personnalité","Ensemble de traits stables qui caractérisent un individu"],["émotion","Réaction affective brève et intense face à un événement"],["perception","Processus par lequel on sélectionne et interprète les informations reçues"],["attitude","Disposition durable à réagir favorablement ou non face à quelque chose"],["comportement","Manière d'agir d'un individu, observable par les autres"],["stéréotype","Croyance simplifiée et généralisée à propos d'un groupe de personnes"],["effet de halo","Biais : une seule caractéristique influence tout le jugement porté"],["extraversion","Trait d'une personne sociable, tournée vers les autres"],["empathie","Capacité à comprendre ce que ressent une autre personne"],["préjugé","Jugement porté à l'avance, sans connaître la personne"]],
+G2:[["feedback","Réaction du récepteur qui revient vers celui qui a envoyé le message"],["émetteur","Celui qui envoie le message"],["récepteur","Celui à qui le message est destiné"],["canal","Moyen utilisé pour transmettre un message"],["leadership","Capacité à influencer et entraîner les membres d'un groupe"],["identité numérique","Ensemble des traces qu'une personne laisse sur Internet"],["e-réputation","Image d'une personne ou d'une organisation sur Internet"],["groupe","Ensemble de personnes en interaction qui partagent un but"],["conflit","Opposition ouverte entre des personnes aux intérêts divergents"],["norme","Règle de conduite, souvent implicite, partagée par les membres d'un collectif"],["acteur","Individu qui agit et dispose d'une marge de manœuvre dans l'organisation"]],
+G3:[["compétence","Capacité à mobiliser savoirs, savoir-faire et savoir-être dans une situation"],["qualification","Niveau de formation reconnu par un diplôme ou un titre"],["motivation","Ce qui pousse un individu à agir et à s'investir dans son travail"],["rémunération","Ensemble de ce que perçoit un salarié en échange de son travail"],["salaire brut","Paie avant déduction des cotisations salariales"],["salaire net","Somme réellement versée au salarié après cotisations"],["savoir-être","Qualités personnelles et relationnelles mobilisées au travail"],["savoir-faire","Maîtrise pratique d'une technique ou d'un outil"],["absentéisme","Fréquence des absences des salariés dans une organisation"],["formation","Action qui permet d'acquérir de nouvelles compétences"],["masse salariale","Total des rémunérations versées par une organisation"]],
+D1:[["Constitution","Texte suprême qui organise les pouvoirs et garantit les libertés"],["jurisprudence","Ensemble des décisions de justice qui éclairent l'application du droit"],["décret","Texte réglementaire pris par le Président ou le Premier ministre"],["sanction","Conséquence prévue en cas de non-respect d'une règle"],["règle de droit","Règle de conduite générale et obligatoire, sanctionnée par l'autorité publique"],["hiérarchie des normes","Classement des textes juridiques, chacun respectant celui du dessus"],["État de droit","Système où chacun, y compris la puissance publique, est soumis au droit"],["coutume","Usage ancien et répété, considéré comme obligatoire"],["Parlement","Assemblée nationale et Sénat réunis"],["traité","Accord conclu entre plusieurs États"],["loi","Règle écrite votée par le Parlement"]],
+D2:[["litige","Désaccord entre des personnes qui peut être porté devant un juge"],["demandeur","Personne qui prend l'initiative du procès"],["défendeur","Personne contre laquelle le procès est engagé"],["preuve","Élément qui permet d'établir la réalité d'un fait ou d'un acte"],["prétentions","Ce que chaque partie réclame au juge"],["médiation","Règlement amiable où un tiers aide les parties à trouver un accord"],["appel","Recours pour faire rejuger une affaire par une juridiction supérieure"],["acte authentique","Écrit rédigé par un officier public, comme un notaire"],["présomption","Conséquence tirée d'un fait connu pour établir un fait inconnu"],["juridiction","Organe chargé de trancher les litiges en appliquant le droit"],["aveu","Reconnaissance par une personne d'un fait qui lui est défavorable"],["fait juridique","Événement dont les effets de droit n'ont pas été recherchés"]],
+D3:[["personnalité juridique","Aptitude à être titulaire de droits et soumis à des obligations"],["personne morale","Groupement doté de droits et d'obligations, distinct de ses membres"],["personne physique","Être humain, sujet de droit de sa naissance à son décès"],["capacité","Aptitude à avoir des droits et à les exercer soi-même"],["tutelle","Protection où le majeur est représenté pour les actes de la vie civile"],["curatelle","Protection où le majeur est assisté pour les actes importants"],["patrimoine","Ensemble des biens et des dettes d'une personne"],["domicile","Lieu où une personne a son principal établissement"],["siège social","Adresse officielle d'une personne morale"],["émancipation","Acte qui donne à un mineur la capacité d'un majeur"],["créance","Droit d'exiger d'une autre personne le paiement d'une somme"],["incapacité","Situation d'une personne privée de l'exercice de certains droits"]]
+},
+
+cat:{
+E1:[["Bien ou service ?",["Bien","Service"],["Une baguette","Un scooter","Une tablette","Un manuel scolaire"],["Une coupe de cheveux","Un trajet en bus","Un cours de guitare","Un abonnement de streaming"]],
+ ["Quel agent économique ?",["Ménages","Sociétés non financières","Administrations publiques"],["Une famille de quatre personnes","Un étudiant en colocation","Un couple de retraités"],["Un constructeur automobile","Une boulangerie en SARL","Une compagnie aérienne"],["Une mairie","Un lycée public","La Sécurité sociale"]],
+ ["Quelle fonction de la monnaie ?",["Intermédiaire des échanges","Unité de compte","Réserve de valeur"],["Payer son sandwich par carte","Régler un achat en espèces"],["Comparer deux prix en rayon","Afficher un tarif en euros"],["Mettre 50 € de côté","Garder des billets pour l'été"]]],
+E2:[["Consommation intermédiaire ou pas ?",["Consommation intermédiaire","Autre dépense"],["Le tissu d'un atelier de couture","L'électricité de l'usine","Les pneus achetés par un constructeur","La farine du boulanger"],["Le salaire d'un ouvrier","L'achat d'un camion de livraison","L'impôt sur les sociétés","Les dividendes versés"]],
+ ["Quel facteur de production ?",["Travail","Capital","Ressources naturelles"],["Les heures d'un cuisinier","Le savoir-faire d'une ingénieure","Une équipe de vendeurs"],["Un robot de soudure","Un logiciel de gestion","Un entrepôt"],["Un gisement de lithium","Une terre agricole","L'eau d'une rivière"]],
+ ["Quel type de revenu primaire ?",["Revenu du travail","Revenu du capital","Revenu mixte"],["Le salaire d'une infirmière","La prime d'un commercial"],["Des dividendes","Un loyer encaissé","Les intérêts d'un livret"],["Le bénéfice d'un plombier indépendant","Le revenu d'une agricultrice exploitante"]]],
+E3:[["Flux ou stock ?",["Flux","Stock"],["Un salaire mensuel","L'épargne du mois","Les dépenses de courses","Un loyer versé"],["Un appartement possédé","Le solde d'un livret A","Un portefeuille d'actions","Une voiture détenue"]],
+ ["Ça pousse à consommer ou à épargner ?",["Plutôt consommer","Plutôt épargner"],["Une forte confiance en l'avenir","Des soldes attractifs","Un crédit à taux très bas","L'envie d'imiter ses amis"],["La peur de perdre son emploi","Un projet d'achat immobilier","Un livret mieux rémunéré","La préparation de la retraite"]],
+ ["Pouvoir d'achat : hausse ou baisse ?",["Il augmente","Il diminue"],["Revenu +4 %, prix +1 %","Revenu stable, prix −2 %","Revenu +3 %, prix +2 %"],["Revenu +1 %, prix +5 %","Revenu stable, prix +3 %","Revenu −2 %, prix stables"]]],
+E4:[["Capacité ou besoin de financement ?",["Capacité de financement","Besoin de financement"],["Un ménage qui épargne 300 € par mois","Une entreprise aux bénéfices non utilisés","Une retraitée qui place ses économies"],["Une start-up qui veut acheter des machines","Un étudiant qui emprunte pour ses études","Un couple qui emprunte pour sa maison"]],
+ ["Quel circuit de financement ?",["Financement interne","Financement indirect","Financement direct"],["Utiliser ses bénéfices mis en réserve","Puiser dans sa trésorerie"],["Obtenir un prêt bancaire","Négocier un découvert à la banque"],["Émettre des actions","Émettre des obligations","Entrer en Bourse"]],
+ ["Action ou obligation ?",["Action","Obligation"],["Donne un droit de vote","Rapporte un dividende","Titre de propriété","Rémunération variable"],["Rapporte un intérêt","Titre de créance","Remboursée à l'échéance","Fait de vous un prêteur"]]],
+M1:[["Organisation ou simple regroupement ?",["Organisation","Simple regroupement"],["Un club de handball","Une PME de transport","Un hôpital","Une association de quartier"],["Des passants à un arrêt de bus","Le public d'un concert","Une file d'attente","Des vacanciers sur une plage"]],
+ ["Quel type de ressource ?",["Humaine","Matérielle","Financière","Immatérielle"],["Les compétences d'un technicien","Une équipe de bénévoles"],["Un parc de camions","Un entrepôt"],["Un emprunt bancaire","Les cotisations des adhérents"],["Un brevet","La notoriété d'une marque"]]],
+M2:[["Quel type d'organisation ?",["Entreprise","Organisation publique","Société civile"],["Un fabricant de vélos","Une chaîne de restauration","Un éditeur de jeux vidéo"],["Une mairie","Un collège public","Un ministère"],["Une ONG humanitaire","Un syndicat de salariés","Un club de judo associatif"]],
+ ["Quelle taille d'entreprise ?",["Microentreprise","PME","ETI","Grande entreprise"],["Un fleuriste avec 2 salariés","Une start-up de 6 personnes"],["Un fabricant de 80 salariés","Une agence de 200 salariés"],["Un groupe de 1 500 salariés","Un industriel de 3 000 salariés"],["Un constructeur de 40 000 salariés","Une banque de 150 000 salariés"]],
+ ["D'où vient surtout l'argent ?",["Ventes aux clients","Prélèvements obligatoires","Dons et adhésions"],["Un supermarché","Une compagnie aérienne"],["Un tribunal","Une école primaire publique"],["Une banque alimentaire associative","Un club d'échecs"]]],
+M3:[["Stratégique ou opérationnelle ?",["Décision stratégique","Décision opérationnelle"],["Racheter un concurrent","Lancer une nouvelle gamme","Ouvrir une filiale à l'étranger","Abandonner une activité"],["Commander des fournitures","Établir le planning de la semaine","Remplacer un salarié absent","Relancer un client en retard"]],
+ ["Quelle mission du management ?",["Fixer des objectifs","Organiser","Animer","Contrôler"],["Viser +10 % de ventes cette année","Vouloir livrer en 48 h d'ici juin"],["Répartir les tâches dans l'équipe","Attribuer un budget à chaque service"],["Motiver son équipe","Féliciter un collaborateur"],["Analyser le tableau de bord","Mesurer les écarts"]]],
+G1:[["Trait de personnalité ou émotion ?",["Trait de personnalité","Émotion"],["Timide","Curieux","Organisé","Persévérant"],["Surprise","Colère","Peur","Joie"]],
+ ["Attitude ou comportement ?",["Attitude","Comportement"],["Être favorable au télétravail","Se méfier des nouveautés","Apprécier le travail d'équipe"],["Arriver en avance","Couper la parole","Aider un collègue","Claquer la porte"]]],
+G2:[["Verbale ou non verbale ?",["Communication verbale","Communication non verbale"],["Un exposé oral","Un courriel","Un appel téléphonique","Un compte rendu écrit"],["Un sourire","Des bras croisés","Un haussement d'épaules","Une poignée de main"]],
+ ["Interne ou externe ?",["Communication interne","Communication externe"],["Une note de service","L'intranet","Une réunion d'équipe","Le journal d'entreprise"],["Une affiche publicitaire","Un communiqué de presse","Le site web marchand","Un post sponsorisé"]],
+ ["Groupe formel ou informel ?",["Groupe formel","Groupe informel"],["Le service comptabilité","Une équipe projet nommée","Le comité de direction"],["Des collègues qui covoiturent","Une bande d'amis au travail","Les habitués de la pause café"]]],
+G3:[["Savoir, savoir-faire ou savoir-être ?",["Savoir","Savoir-faire","Savoir-être"],["Connaître le droit du travail","Connaître les produits vendus"],["Utiliser un logiciel de paie","Rédiger un devis","Conduire un chariot élévateur"],["Être ponctuel","Garder son calme","Avoir le sens de l'écoute"]],
+ ["Charge ou ressource ?",["L'humain vu comme une charge","L'humain vu comme une ressource"],["Réduire les effectifs pour baisser les coûts","Geler les salaires","Supprimer le budget formation"],["Financer une formation","Valoriser les idées des salariés","Améliorer les conditions de travail"]]],
+D1:[["Règle de droit ou autre règle ?",["Règle de droit","Règle morale ou de politesse"],["S'arrêter au feu rouge","Payer ses impôts","Respecter son contrat de travail","Ne pas diffamer autrui"],["Dire bonjour en entrant","Céder sa place dans le bus","Tenir une promesse faite à un ami","Remercier pour un cadeau"]],
+ ["Qui est l'auteur du texte ?",["Parlement","Pouvoir exécutif","Union européenne"],["Une loi","Une loi de finances"],["Un décret","Un arrêté ministériel","Une ordonnance"],["Une directive","Un règlement européen"]]],
+D2:[["Acte juridique ou fait juridique ?",["Acte juridique","Fait juridique"],["Signer un bail","Conclure un contrat de travail","Rédiger un testament","Acheter une voiture"],["Un accident de la route","Une naissance","Un dégât des eaux","Une chute dans un magasin"]],
+ ["Quelle juridiction ?",["Conseil de prud'hommes","Tribunal de commerce","Tribunal correctionnel"],["Un licenciement contesté","Des heures supplémentaires impayées"],["Un conflit entre deux commerçants","Une facture impayée entre sociétés"],["Un vol à l'étalage","Une escroquerie"]],
+ ["Quelle infraction ?",["Contravention","Délit","Crime"],["Un stationnement gênant","Un petit excès de vitesse"],["Un vol simple","Une escroquerie","Une conduite sans permis"],["Un meurtre","Un vol à main armée"]]],
+D3:[["Personne physique ou personne morale ?",["Personne physique","Personne morale"],["Une lycéenne de 16 ans","Un artisan boulanger","Un nouveau-né","Une retraitée"],["Une SARL","Une commune","Une association déclarée","Un syndicat"]],
+ ["Actif ou passif du patrimoine ?",["Actif","Passif"],["Un appartement","Un compte épargne","Une voiture","Une somme qu'on vous doit"],["Un crédit immobilier","Une facture à payer","Un découvert bancaire","Un impôt à régler"]],
+ ["Droit patrimonial ou extrapatrimonial ?",["Droit patrimonial","Droit extrapatrimonial"],["Le droit de propriété sur un vélo","Une créance de loyer","Un droit d'usufruit"],["Le droit à l'image","Le droit de vote","Le droit au respect de la vie privée","Le droit au nom"]]]
+},
+
+ord:{
+E1:[["Du besoin à l'échange : remets le raisonnement en ordre",["Les besoins sont illimités","Les ressources sont rares","Il faut faire des choix","Chacun se spécialise","L'échange devient nécessaire"]],
+ ["Utilité marginale : de la plus forte à la plus faible",["1er verre d'eau","2e verre d'eau","3e verre d'eau","4e verre d'eau"]]],
+E2:[["De la vente au profit : remets les étapes en ordre",["L'entreprise vend sa production","Elle déduit les consommations intermédiaires","Elle obtient sa valeur ajoutée","Elle verse salaires et cotisations","Il lui reste le profit"]]],
+E3:[["Du salaire au patrimoine : remets le parcours en ordre",["Le ménage perçoit ses revenus","Il paie impôts et cotisations","Il obtient son revenu disponible","Il consomme une partie","Il épargne le reste","Son patrimoine grossit"]]],
+E4:[["Le crédit bancaire, étape par étape",["L'entreprise a un besoin de financement","Elle dépose une demande de prêt","La banque étudie le dossier","Les fonds sont versés","L'entreprise rembourse avec intérêts"]],
+ ["Une entrée en Bourse, étape par étape",["L'entreprise décide d'ouvrir son capital","Elle émet de nouvelles actions","Des investisseurs les achètent : marché primaire","L'entreprise encaisse les fonds","Les titres se revendent : marché secondaire"]]],
+M1:[["Monter une action collective : remets les étapes en ordre",["Identifier un but commun","Réunir des personnes et des ressources","Répartir les tâches","Coordonner le travail","Contrôler le résultat"]]],
+M2:[["Classe ces entreprises de la plus petite à la plus grande",["Microentreprise","PME","ETI","Grande entreprise"]]],
+M3:[["Le cycle du management : remets les étapes en ordre",["Fixer les objectifs","Organiser les ressources","Animer les équipes","Mesurer les résultats","Corriger les écarts"]]],
+G1:[["De la situation à l'action : remets la chaîne en ordre",["Un événement se produit","L'individu le perçoit","Une émotion apparaît","Une attitude se forme","Un comportement est observé"]]],
+G2:[["Le trajet d'un message : remets-le en ordre",["L'émetteur formule son message","Le message passe par un canal","Le récepteur le reçoit","Le récepteur l'interprète","Le récepteur renvoie un feedback"]]],
+G3:[["Pyramide de Maslow : de la base au sommet",["Besoins physiologiques","Besoin de sécurité","Besoin d'appartenance","Besoin d'estime","Besoin d'accomplissement"]],
+ ["Fiche de paie : du plus grand au plus petit montant",["Coût total pour l'employeur","Salaire brut","Salaire net"]]],
+D1:[["Hiérarchie des normes : du sommet à la base",["Constitution","Traités internationaux","Lois","Décrets","Arrêtés"]],
+ ["Naissance d'une loi : remets les étapes en ordre",["Dépôt d'un projet ou d'une proposition","Examen et vote par le Parlement","Contrôle éventuel du Conseil constitutionnel","Promulgation par le Président","Publication au Journal officiel"]]],
+D2:[["Le parcours d'une affaire : remets les étapes en ordre",["Naissance du litige","Tentative d'accord amiable","Jugement en première instance","Cour d'appel","Cour de cassation"]],
+ ["Les infractions, de la moins grave à la plus grave",["Contravention","Délit","Crime"]]],
+D3:[["Protection des majeurs : de la plus légère à la plus lourde",["Sauvegarde de justice","Curatelle","Tutelle"]],
+ ["La vie juridique d'une société : remets les étapes en ordre",["Rédaction des statuts","Immatriculation au RCS","Acquisition de la personnalité morale","Activité : contrats, embauches, ventes","Dissolution"]]]
+}
+};
+
+/* ======================================================================
+   5) LES 10 JEUX — une journée de championnat = un jeu
+   Chaque jeu reçoit un contexte c : c.el (zone de jeu), c.r (hasard commun à
+   tous les joueurs de la journée), c.pr (hasard propre au joueur : ordre des
+   réponses), c.add(points), c.stat(chapitre, réussi), c.err(question, réponse).
+   ====================================================================== */
+const CAL=["rush","vf","tri","duo","drop","buzz","blast","ordre","intrus","mot"];
+const fb=(c,ok)=>{AU.sfx(ok?"ok":"ko");const g=c.el.parentElement;g.classList.remove("fok","fko");void g.offsetWidth;g.classList.add(ok?"fok":"fko");};
+/* 3 distracteurs pour une notion : de préférence dans la même matière */
+function defOpts(it,all,c){const w=norm(it.d[0]);const oth=all.filter(x=>norm(x.d[0])!==w);const same=oth.filter(x=>x.k[0]===it.k[0]);
+  const ds=[];for(const x of shuf(same.length>=3?same:oth,c.pr)){if(ds.length>=3)break;if(!ds.some(y=>norm(y)===norm(x.d[0])))ds.push(x.d[0]);}
+  return shuf([it.d[0],...ds],c.pr);}
+
+const GAMES={
+/* ------------------------------------------------------------ 1. Quiz Rush */
+rush:{t:"Quiz Rush",insp:"façon Questions pour un champion",ic:"⚡",dur:90,
+ rules:["Quatre réponses, une seule est juste.","Plus tu réponds vite, plus tu marques.","Enchaîne sans faute : la série fait grimper le bonus. Une erreur : −25 points."],
+ run(c){const next=feeder("qcm",c.ks,c.r);let streak=0;
+  const q=()=>{const it=next(),[t,good,...bad]=it.d,opts=shuf([good,...bad],c.pr),D=13000,t0=Date.now();let done=false;
+   c.el.innerHTML=`<div class="q">${tag(it.k)}<h2>${esc(t)}</h2><div class="qbar"><i style="animation-duration:${D}ms"></i></div></div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt c${i}" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="streak">${streak>1?"🔥 Série de "+streak:""}</div>`;
+   const to=c.after(D,()=>ans(-1));
+   const ans=i=>{if(done)return;done=true;clearTimeout(to);const ok=i>=0&&opts[i]===good;c.stat(it.k,ok);
+    $$(".opt",c.el).forEach((b,j)=>{b.disabled=true;b.classList.add(opts[j]===good?"good":j===i?"bad":"dim");});$(".qbar i",c.el).style.animationPlayState="paused";
+    if(ok){streak++;c.add(60+Math.round(40*Math.max(0,1-(Date.now()-t0)/D))+10*Math.min(streak-1,5));}else{streak=0;if(i>=0)c.add(-25);c.err(t,good);}
+    fb(c,ok);c.after(ok?650:1800,q);};
+   $$(".opt",c.el).forEach(b=>b.onclick=()=>ans(+b.dataset.i));};
+  q();}},
+
+/* ---------------------------------------------------- 2. Vrai ou Faux Turbo */
+vf:{t:"Vrai ou Faux Turbo",insp:"réflexes d'arcade",ic:"🚦",dur:70,
+ rules:["Une affirmation : VRAI ou FAUX ? Touche le bouton ou fais glisser la carte.","Chaque bonne réponse d'affilée augmente ton multiplicateur, jusqu'à ×3.","Une erreur : −25 points et le multiplicateur retombe à ×1."],
+ run(c){const next=feeder("vf",c.ks,c.r);let streak=0;const mult=()=>1+.5*Math.min(streak,4);
+  const q=()=>{const it=next(),[t,v,e]=it.d;let done=false;
+   c.el.innerHTML=`<div class="vfw"><div class="mult">×${mult().toFixed(1).replace(".",",")}</div><div class="vfcard" id="vc">${tag(it.k)}<p>${esc(t)}</p></div>
+    <div class="vfx" id="vx"></div><div class="vfb"><button class="vb f" data-v="0">FAUX</button><button class="vb v" data-v="1">VRAI</button></div></div>`;
+   const card=$("#vc",c.el);
+   const ans=a=>{if(done)return;done=true;const ok=a===!!v;c.stat(it.k,ok);card.classList.add(a?"right":"left");$$(".vb",c.el).forEach(b=>b.disabled=true);
+    if(ok){c.add(Math.round(40*mult()));streak++;}else{streak=0;c.add(-25);c.err(t,(v?"Vrai. ":"Faux. ")+e);$("#vx",c.el).innerHTML=`<b>${v?"C'était vrai.":"C'était faux."}</b> ${esc(e)}`;}
+    fb(c,ok);c.after(ok?420:2400,q);};
+   $$(".vb",c.el).forEach(b=>b.onclick=()=>ans(b.dataset.v==="1"));
+   let x0=null;card.addEventListener("pointerdown",ev=>{x0=ev.clientX;});card.addEventListener("pointerup",ev=>{if(x0==null)return;const dx=ev.clientX-x0;x0=null;if(Math.abs(dx)>50)ans(dx>0);});};
+  q();}},
+
+/* ------------------------------------------------------------ 3. Tri Express */
+tri:{t:"Tri Express",insp:"façon Tetris",ic:"🧱",dur:85,
+ rules:["Un bloc tombe : envoie-le dans la bonne catégorie avant qu'il touche le sol.","Plus tu tries tôt, plus tu marques. Les blocs accélèrent !","Mauvaise case ou bloc au sol : −25 points."],
+ run(c){const next=feeder("cat",c.ks,c.r);let n=0,queue=[],cur=null;
+  const load=()=>{const it=next(),[title,cats,...groups]=it.d;let items=[];groups.forEach((g,ci)=>g.forEach(x=>items.push([x,ci])));
+   queue=shuf(items,c.r).slice(0,6).map(x=>({x:x[0],ci:x[1],k:it.k,title,cats}));
+   c.el.innerHTML=`<div class="tri"><div class="trit">${tag(it.k)}<b>${esc(title)}</b></div><div class="lane" id="ln"></div>
+    <div class="bins b${cats.length}">${cats.map((ct,i)=>`<button class="bin c${i}" data-i="${i}">${esc(ct)}</button>`).join("")}</div></div>`;
+   $$(".bin",c.el).forEach(b=>b.onclick=()=>drop(+b.dataset.i));spawn();};
+  const spawn=()=>{if(!queue.length)return load();cur=queue.shift();cur.t0=Date.now();cur.D=Math.max(3800,7200-n*160);n++;
+   $("#ln",c.el).innerHTML=`<div class="chip" style="animation-duration:${cur.D}ms">${esc(cur.x)}</div>`;cur.to=c.after(cur.D,()=>drop(-1));};
+  const drop=i=>{if(!cur||cur.done)return;cur.done=true;clearTimeout(cur.to);const ok=i===cur.ci,bins=$$(".bin",c.el),chip=$(".chip",c.el);c.stat(cur.k,ok);
+   if(ok){c.add(40+Math.round(20*Math.max(0,1-(Date.now()-cur.t0)/cur.D)));bins[i].classList.add("hit");chip.classList.add("in");}
+   else{c.add(-25);c.err(cur.title+" « "+cur.x+" »",cur.cats[cur.ci]);bins[cur.ci].classList.add("show");if(i>=0)bins[i].classList.add("miss");chip.classList.add("out");}
+   fb(c,ok);c.after(ok?320:1200,()=>{bins.forEach(b=>b.classList.remove("hit","show","miss"));spawn();});};
+  load();}},
+
+/* -------------------------------------------------------------- 4. Duo Flash */
+duo:{t:"Duo Flash",insp:"façon Memory",ic:"🃏",dur:90,
+ rules:["Relie chaque notion à sa définition : touche l'une, puis l'autre.","Une paire trouvée : +50. Plateau vidé : bonus de 40 points.","Une mauvaise association : −20 points."],
+ run(c){const next=feeder("def",c.ks,c.r);
+  const board=()=>{const its=[],seen=new Set();let g=0;while(its.length<5&&g++<60){const it=next(),w=norm(it.d[0]);if(seen.has(w))continue;seen.add(w);its.push(it);}
+   const ix=its.map((_,i)=>i),L=shuf(ix,c.pr),R=shuf(ix,c.pr);let sel=null,left=its.length;
+   c.el.innerHTML=`<div class="duo"><div class="col">${L.map(i=>`<button class="dc t" data-s="t" data-i="${i}">${esc(cap(its[i].d[0]))}</button>`).join("")}</div>
+    <div class="col">${R.map(i=>`<button class="dc d" data-s="d" data-i="${i}">${esc(its[i].d[1])}</button>`).join("")}</div></div>`;
+   $$(".dc",c.el).forEach(b=>b.onclick=()=>{if(b.classList.contains("gone"))return;AU.sfx("tap");
+    if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel");return;}
+    const a=sel;sel=null;a.classList.remove("sel");const i=+a.dataset.i,ok=i===+b.dataset.i,it=its[a.dataset.s==="t"?i:+b.dataset.i];c.stat(it.k,ok);
+    if(ok){a.classList.add("gone");b.classList.add("gone");c.add(50);left--;fb(c,1);if(!left){c.add(40);c.after(450,board);}}
+    else{c.add(-20);c.err(it.d[1],cap(it.d[0]));[a,b].forEach(z=>{z.classList.remove("shake");void z.offsetWidth;z.classList.add("shake");});fb(c,0);}});};
+  board();}},
+
+/* ------------------------------------------------------------- 5. Money Drop */
+drop:{t:"Money Drop",insp:"le jeu télé",ic:"💰",dur:110,
+ rules:["Tu pars avec 1 000 jetons. Répartis-les sur les réponses : touche une trappe pour miser.","Tu dois laisser au moins une trappe vide. Les jetons non misés sont perdus.","Les mauvaises trappes s'ouvrent : tu ne gardes que la mise placée sur la bonne réponse."],
+ run(c){const next=feeder("qcm",c.ks,c.r);let tok=1000,qi=0;c.set(tok);
+  const q=()=>{const it=next(),[t,good,...bad]=it.d,nb=qi<2?4:qi<4?3:2;qi++;const opts=shuf([good,...shuf(bad,c.pr).slice(0,nb-1)],c.pr),bets=opts.map(()=>0),D=20000;let done=false;
+   const step=tok>=400?100:50,free=()=>tok-bets.reduce((a,b)=>a+b,0);
+   c.el.innerHTML=`<div class="q">${tag(it.k)}<h2>${esc(t)}</h2><div class="qbar"><i style="animation-duration:${D}ms"></i></div></div>
+    <div class="traps">${opts.map((o,i)=>`<div class="trap" data-i="${i}"><button class="tp c${i}" data-i="${i}"><span>${esc(o)}</span><b class="bet">0</b></button><div class="tb"><button class="mn" data-i="${i}">−</button><button class="mx" data-i="${i}">Tout</button></div></div>`).join("")}</div>
+    <div class="bank"><span>Jetons à placer : <b id="fr">${tok}</b></span><span id="dmsg"></span><button class="btn go" id="val">Valider mes mises</button></div>`;
+   const draw=()=>{$$(".bet",c.el).forEach((b,i)=>{b.textContent=bets[i];b.parentElement.parentElement.classList.toggle("has",bets[i]>0);});$("#fr",c.el).textContent=free();};
+   const can=i=>bets[i]>0||bets.filter(b=>b>0).length<opts.length-1;
+   const put=(i,all)=>{if(done)return;if(!can(i)){$("#dmsg",c.el).textContent="Laisse au moins une trappe vide !";AU.sfx("ko");return;}const a=all?free():Math.min(step,free());if(a<=0)return;bets[i]+=a;AU.sfx("tap");draw();};
+   $$(".tp",c.el).forEach(b=>b.onclick=()=>put(+b.dataset.i,false));$$(".mx",c.el).forEach(b=>b.onclick=()=>put(+b.dataset.i,true));
+   $$(".mn",c.el).forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;bets[i]-=Math.min(step,bets[i]);draw();});
+   const to=c.after(D,()=>val());
+   const val=()=>{if(done)return;done=true;clearTimeout(to);const gi=opts.indexOf(good),kept=bets[gi],ok=kept>=tok/2;c.stat(it.k,ok);
+    $$(".trap",c.el).forEach((tr,i)=>tr.classList.add(i===gi?"safe":"open"));$(".qbar i",c.el).style.animationPlayState="paused";$("#val",c.el).disabled=true;
+    if(kept<tok)c.err(t,good);tok=kept;let msg=kept>0?"Tu sauves "+kept+" jetons.":"";if(tok<=0){tok=100;msg="Tout est tombé… jeton de secours : 100.";}
+    $("#dmsg",c.el).textContent=msg;c.set(tok);fb(c,ok);c.after(2600,q);};
+   $("#val",c.el).onclick=val;};
+  q();}},
+
+/* -------------------------------------------------------------- 6. Le Buzzer */
+buzz:{t:"Le Buzzer",insp:"façon Qui suis-je ?",ic:"🔔",dur:90,
+ rules:["Une définition s'écrit lettre après lettre. À toi de trouver la notion.","Buzze tôt : 150 points au début, 40 à la fin.","Une seule tentative par définition. Mauvaise réponse : −40 points."],
+ run(c){const all=allOf("def",c.ks),next=feeder("def",c.ks,c.r);
+  const q=()=>{const it=next(),[w,d]=it.d,opts=defOpts(it,all,c),D=9000,t0=Date.now();let done=false;const pts=()=>Math.round(150-110*Math.min(1,(Date.now()-t0)/D));
+   c.el.innerHTML=`<div class="q bz">${tag(it.k)}<div class="pts" id="bp">150</div><h2 id="cl"></h2></div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt c${i}" data-i="${i}">${esc(cap(o))}</button>`).join("")}</div>`;
+   const cl=$("#cl",c.el),bp=$("#bp",c.el);
+   const iv=c.every(60,()=>{const e=Date.now()-t0,f=Math.min(1,e/D);cl.textContent=d.slice(0,Math.ceil(d.length*f));bp.textContent=pts();if(e>D+3500)ans(-1);});
+   const ans=i=>{if(done)return;done=true;clearInterval(iv);const ok=i>=0&&opts[i]===w;c.stat(it.k,ok);cl.textContent=d;
+    $$(".opt",c.el).forEach((b,j)=>{b.disabled=true;b.classList.add(opts[j]===w?"good":j===i?"bad":"dim");});
+    if(ok)c.add(pts());else{if(i>=0)c.add(-40);c.err(d,cap(w));}fb(c,ok);c.after(ok?700:1800,q);};
+   $$(".opt",c.el).forEach(b=>b.onclick=()=>ans(+b.dataset.i));};
+  q();}},
+
+/* --------------------------------------------------------- 7. Notion Blaster */
+blast:{t:"Notion Blaster",insp:"façon Space Invaders",ic:"👾",dur:90,
+ rules:["Quatre envahisseurs descendent, chacun porte une notion.","Lis la définition en bas et détruis le bon envahisseur avant qu'il atterrisse.","Tir raté : −30 points, et la cible ne vaut plus que 15. Les vagues accélèrent !"],
+ run(c){const all=allOf("def",c.ks),next=feeder("def",c.ks,c.r);let n=0;
+  const wave=()=>{const it=next(),[w,d]=it.d,opts=defOpts(it,all,c),D=Math.max(5200,9800-n*380),t0=Date.now();n++;let done=false,miss=false;
+   c.el.innerHTML=`<div class="bl"><div class="sky">${opts.map((o,i)=>`<button class="inv c${i}" style="left:${i*25}%;animation-duration:${D}ms" data-i="${i}"><i class="al"></i><b>${esc(cap(o))}</b></button>`).join("")}</div>
+    <div class="base">${tag(it.k)}<p>${esc(d)}</p></div></div>`;
+   const end=ok=>{done=true;clearTimeout(to);c.stat(it.k,ok&&!miss);$$(".inv",c.el).forEach((b,j)=>{b.disabled=true;b.style.animationPlayState="paused";b.classList.add(opts[j]===w?(ok?"boom":"reveal"):"fade");});
+    if(!ok||miss)c.err(d,cap(w));c.after(ok?650:1500,wave);};
+   const to=c.after(D,()=>{if(done)return;fb(c,0);end(false);});
+   $$(".inv",c.el).forEach(b=>b.onclick=()=>{if(done||b.classList.contains("dud"))return;
+    if(opts[+b.dataset.i]===w){c.add(miss?15:50+Math.round(50*Math.max(0,1-(Date.now()-t0)/D)));fb(c,1);end(true);}
+    else{miss=true;c.add(-30);b.classList.add("dud");fb(c,0);}});};
+  wave();}},
+
+/* ----------------------------------------------------------- 8. Le Bon Ordre */
+ordre:{t:"Le Bon Ordre",insp:"épreuve de logique",ic:"🔢",dur:85,
+ rules:["Des étapes dans le désordre : touche-les dans le bon ordre, de la première à la dernière.","+25 points par étape bien placée, +40 quand la suite est complète.","Une erreur : −30 points. Réfléchis avant de toucher."],
+ run(c){const next=feeder("ord",c.ks,c.r);
+  const q=()=>{const it=next(),[t,steps]=it.d;let sh=shuf(steps.map((_,i)=>i),c.pr);if(sh.every((v,i)=>v===i))sh.push(sh.shift());let pos=0,bad=false;
+   c.el.innerHTML=`<div class="ordw"><div class="trit">${tag(it.k)}<b>${esc(t)}</b></div><div class="steps">${sh.map(i=>`<button class="stp" data-i="${i}" style="order:50"><i></i><span>${esc(steps[i])}</span></button>`).join("")}</div></div>`;
+   $$(".stp",c.el).forEach(b=>b.onclick=()=>{if(b.classList.contains("ok"))return;
+    if(+b.dataset.i===pos){b.classList.add("ok");b.style.order=pos;$("i",b).textContent=pos+1;pos++;c.add(25);AU.sfx("ok");
+     if(pos===steps.length){c.add(40);c.stat(it.k,!bad);fb(c,1);c.after(850,q);}}
+    else{c.add(-30);if(!bad){bad=true;c.err(t,steps.join(" → "));}b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fb(c,0);}});};
+  q();}},
+
+/* ------------------------------------------------------ 9. Chasse à l'intrus */
+intrus:{t:"Chasse à l'intrus",insp:"façon tape-taupe",ic:"🔨",dur:70,
+ rules:["Quatre propositions sortent de terre : trois vont ensemble, une n'a rien à faire là.","Tape l'intrus le plus vite possible.","Jusqu'à 90 points par intrus démasqué. Erreur : −25 points."],
+ run(c){const sets=allOf("cat",c.ks).filter(s=>s.d.slice(2).some(g=>g.length>=3));
+  const q=()=>{const s=sets[Math.floor(c.r()*sets.length)],[title,cats,...gr]=s.d;const As=gr.map((g,i)=>i).filter(i=>gr[i].length>=3),A=As[Math.floor(c.r()*As.length)];
+   const Bs=gr.map((g,i)=>i).filter(i=>i!==A),B=Bs[Math.floor(c.r()*Bs.length)],three=shuf(gr[A],c.r).slice(0,3),odd=gr[B][Math.floor(c.r()*gr[B].length)];
+   const opts=shuf([odd,...three],c.pr),D=9000,t0=Date.now();let done=false;
+   c.el.innerHTML=`<div class="q">${tag(s.k)}<h2>Tape l'intrus</h2><p class="sub">${esc(title)}</p><div class="qbar"><i style="animation-duration:${D}ms"></i></div></div>
+    <div class="moles">${opts.map((o,i)=>`<button class="mole c${i}" data-i="${i}" style="animation-delay:${i*70}ms">${esc(o)}</button>`).join("")}</div><div class="vfx" id="vx"></div>`;
+   const to=c.after(D,()=>ans(-1));
+   const ans=i=>{if(done)return;done=true;clearTimeout(to);const ok=i>=0&&opts[i]===odd;c.stat(s.k,ok);$(".qbar i",c.el).style.animationPlayState="paused";
+    $$(".mole",c.el).forEach((b,j)=>{b.disabled=true;b.classList.add(opts[j]===odd?"good":j===i?"bad":"dim");});
+    $("#vx",c.el).innerHTML=`<b>${esc(odd)}</b> : ${esc(cats[B])}. Les trois autres : ${esc(cats[A])}.`;
+    if(ok)c.add(60+Math.round(30*Math.max(0,1-(Date.now()-t0)/D)));else{if(i>=0)c.add(-25);c.err("Intrus — "+title+" « "+odd+" »",cats[B]);}
+    fb(c,ok);c.after(ok?1000:2300,q);};
+   $$(".mole",c.el).forEach(b=>b.onclick=()=>ans(+b.dataset.i));};
+  q();}},
+
+/* --------------------------------------------------------- 10. Le Mot Mystère */
+mot:{t:"Le Mot Mystère",insp:"façon Pendu et Motus",ic:"🔤",dur:100,
+ rules:["Une définition, une notion cachée : propose des lettres.","Notion trouvée : 80 points, plus 10 par vie restante.","Six erreurs et la notion t'échappe."],
+ run(c){const okw=x=>{const L=norm(x.d[0]).replace(/[^A-Z]/g,"");return L.length>=4&&L.length<=22;};const next=feeder("def",c.ks,c.r,okw);
+  const q=()=>{const it=next();if(!it)return;const [w,d]=it.d,W=norm(w),tried=new Set();let lives=6,done=false;
+   const word=()=>W.split(/([ ])/).map(part=>part===" "?`<span class="sp"></span>`:`<span class="wd">${[...part].map(ch=>/[A-Z]/.test(ch)?`<b class="${tried.has(ch)||done?"on":""}">${tried.has(ch)||done?ch:""}</b>`:`<b class="pn">${ch}</b>`).join("")}</span>`).join("");
+   c.el.innerHTML=`<div class="q mt">${tag(it.k)}<h2>${esc(d)}</h2></div><div class="word" id="wd"></div><div class="lives" id="lv"></div>
+    <div class="kb">${["AZERTYUIOP","QSDFGHJKLM","WXCVBN"].map(r=>`<div>${[...r].map(l=>`<button class="ky" data-l="${l}">${l}</button>`).join("")}</div>`).join("")}</div>`;
+   const draw=()=>{$("#wd",c.el).innerHTML=word();$("#lv",c.el).innerHTML="❤️".repeat(lives)+"🖤".repeat(6-lives);};draw();
+   $$(".ky",c.el).forEach(b=>b.onclick=()=>{if(done||b.disabled)return;const l=b.dataset.l;b.disabled=true;tried.add(l);
+    if(W.includes(l)){b.classList.add("hit");c.add(5*W.split(l).length-5);AU.sfx("tap");
+     if([...W].every(ch=>!/[A-Z]/.test(ch)||tried.has(ch))){done=true;c.add(80+10*lives);c.stat(it.k,true);draw();$("#wd",c.el).classList.add("won");fb(c,1);c.after(900,q);return;}}
+    else{b.classList.add("no");lives--;AU.sfx("ko");if(lives<=0){done=true;c.stat(it.k,false);c.err(d,cap(w));draw();$("#wd",c.el).classList.add("lost");fb(c,0);c.after(2000,q);return;}}
+    draw();});};
+  q();}}
+};
+
+/* ----------------------------------------------------------------------
+   Lanceur commun : chrono, score, duel en direct, fin de partie
+   ---------------------------------------------------------------------- */
+function runGame(root,gid,seed,ks,endAt,o){
+  const g=GAMES[gid],total=Math.max(1000,endAt-now()),T=[];
+  root.innerHTML=`<div class="g g-${gid}"><div class="hud"><div class="hme">${avSvg(o.me.a)}<b id="hs">0</b></div>
+    <div class="hmid"><div class="hname">${g.ic} ${g.t}</div><div class="hbar"><i id="hb"></i></div><div class="htime" id="ht"></div></div>
+    <div class="hop">${o.opp?`<b id="ho">0</b>${avSvg(o.opp.a)}`:o.live?`<b id="ho" class="rank"></b>`:""}</div></div><div class="gbody" id="gb"></div><div class="fly" id="fly"></div></div>`;
+  const hs=$("#hs",root),hb=$("#hb",root),ht=$("#ht",root),ho=$("#ho",root),fly=$("#fly",root);
+  const c={el:$("#gb",root),r:rng(hash(seed+"|"+gid)),pr:rng(hash(seed+"|"+o.me.id)),ks,score:0,st:{},errs:[],over:false,
+    set(v){this.score=Math.max(0,Math.round(v));hs.textContent=this.score;},
+    add(n){if(this.over)return;this.set(this.score+n);hs.classList.remove("pop");void hs.offsetWidth;hs.classList.add("pop");
+      const f=document.createElement("span");f.className="fl "+(n>=0?"p":"m");f.textContent=(n>=0?"+":"")+n;fly.appendChild(f);setTimeout(()=>f.remove(),900);},
+    stat(k,ok){const s=this.st[k]=this.st[k]||[0,0];s[1]++;if(ok)s[0]++;},
+    err(q,a){if(this.errs.length<14&&!this.errs.some(e=>e[0]===q))this.errs.push([q,a]);},
+    after(ms,fn){const id=setTimeout(()=>{if(!c.over)fn();},ms);T.push(id);return id;},
+    every(ms,fn){const id=setInterval(()=>{if(!c.over)fn();},ms);T.push(id);return id;},
+    stop(){finish(true);}};
+  let hot=false;
+  const tick=setInterval(()=>{const l=endAt-now();hb.style.transform=`scaleX(${Math.max(0,Math.min(1,l/total))})`;ht.textContent=Math.max(0,Math.ceil(l/1000))+" s";
+    if(l<=10000&&!hot){hot=true;root.firstElementChild.classList.add("hot");}
+    if(ho&&o.live)ho.textContent=o.live(c);if(l<=0)finish();},120);
+  function finish(silent){if(c.over)return;c.over=true;clearInterval(tick);T.forEach(id=>{clearTimeout(id);clearInterval(id);});if(!silent){AU.sfx("end");o.onEnd(c);}}
+  try{g.run(c);}catch(e){console.error(e);}
+  return c;
+}
+
+/* ======================================================================
+   6) RÉGIE DU PROFESSEUR — l'écran projeté. Elle arbitre tout : inscriptions,
+      affiches des duels, chrono, résultats, classement, phase finale.
+   ====================================================================== */
+const H={};let hTimer=null,hBeat=null,hIv=null,hSnapTo=null,hTickN=0;
+const app=()=>$("#app");
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}
+function hNew(){for(const k in H)delete H[k];Object.assign(H,{code:String(1000+Math.floor(Math.random()*9000)),ks:CHAPS.map(c=>c[0]),P:{},ph:"lobby",stg:"league",r:0,m:0,nj:CONFIG.JOURNEES,qn:8,cur:null,fin:null,spd:1,best:null,cls:{},react:true});}
+function hSave(){LS.set("pa_host",H);}
+const cleanName=n=>String(n||"").replace(/[<>&"]/g,"").trim().slice(0,12)||"Joueur";
+function hAdd(id,n,a,fake){const p=H.P[id]||(H.P[id]={pts:0,w:0,pod:0,j:0,sc:0,st:{},prev:0});p.n=cleanName(n);p.a=Array.isArray(a)?a.slice(0,6).map(x=>Math.abs(x|0)):avRand();p.seen=Date.now();if(fake){p.fake=1;p.sk=.5+Math.random()*.9;}}
+const pl=id=>id==="BOT"?{n:"Robo-Prof",a:"bot"}:(H.P[id]||{n:"?",a:[0,0,0,0,0,0]});
+const present=()=>Object.keys(H.P).filter(id=>H.P[id].fake||Date.now()-H.P[id].seen<25000);
+const ranking=()=>Object.keys(H.P).sort((a,b)=>{const A=H.P[a],B=H.P[b];return B.pts-A.pts||B.sc-A.sc||B.w-A.w||A.n.localeCompare(B.n);});
+const nRounds=()=>H.fin?Math.round(Math.log2(H.fin.Q)):0;
+const roundName=n=>n===8?"Huitièmes de finale":n===4?"Quarts de finale":n===2?"Demi-finales":"Finale";
+const FG=["rush","vf","buzz","blast","intrus","tri","duo","ordre","mot","drop"];
+const finList=()=>{const f=H.fin,rd=f.rounds[H.r];return rd.length===1&&f.third?[rd[0],f.third]:rd;};
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+
+/* ------------------------------------------------------------ diffusion */
+function snap(){const c=H.cur||{},P={};for(const id in H.P)P[id]=[H.P[id].n,H.P[id].a];
+  return{t:"S",now:Date.now(),ph:H.ph,stg:H.stg,r:H.r,m:H.m,nj:H.nj,g:c.g,key:c.key,ks:H.ks,sa:c.sa,ea:c.ea,pairs:c.pairs,tags:c.tags,solo:c.solo,
+    res:["res","table","end"].includes(H.ph)?c.res:null,P,T:ranking().map(id=>{const p=H.P[id];return[id,p.pts,p.w,p.pod,p.j,p.sc];}),
+    pod:H.ph==="end"?podium():null,M:nRounds(),rn:H.fin&&H.fin.rounds[H.r]?roundName(H.fin.rounds[H.r].length):""};}
+function commit(){hSave();hRender();Net.send(snap());}
+function snapSoon(){if(hSnapTo)return;hSnapTo=setTimeout(()=>{hSnapTo=null;Net.send(snap());hSave();},350);}
+function liveAll(){const c=H.cur;if(!c)return{};const l=Object.assign({},c.live);for(const id in c.fin)l[id]=c.fin[id].s;
+  const hs=[...c.pairs.flat(),...(c.solo||[])].filter(id=>id!=="BOT").map(id=>l[id]||0).sort((a,b)=>a-b);l.BOT=hs.length?hs[Math.floor((hs.length-1)/2)]:0;return l;}
+
+function hMsg(m){if(!m||!m.t||!m.id)return;const p=H.P[m.id];
+  if(m.t==="J"){hAdd(m.id,m.n,m.a);if(H.ph==="lobby")hCrowd();snapSoon();}
+  else if(m.t==="h"){if(p)p.seen=Date.now();}
+  else if(m.t==="p"){if(p)p.seen=Date.now();if(H.cur&&m.k===H.cur.key&&H.ph==="play")H.cur.live[m.id]=m.s|0;}
+  else if(m.t==="f"){if(p)p.seen=Date.now();if(H.cur&&m.k===H.cur.key&&H.ph==="play")H.cur.fin[m.id]={s:m.s|0,st:m.st||{}};}
+  else if(m.t==="R"){if(H.react&&p)emoji(m.e,p);}}
+function emoji(e,p){if(!["🔥","👏","😱","😂","💪","🥶"].includes(e))return;const d=document.createElement("div");d.className="emo";d.style.left=(6+Math.random()*86)+"%";d.innerHTML=`<span>${e}</span><b>${esc(p.n)}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}
+
+/* ------------------------------------------------------ déroulé du tournoi */
+function hIntro(){const ids=present();if(ids.length<2){toast("Il faut au moins 2 joueurs connectés pour lancer une journée.");return;}
+  H.cur={g:CAL[H.r%CAL.length],key:1+Math.floor(Math.random()*1e9),pairs:[],solo:ids,tags:null,live:{},fin:{}};H.ph="intro";AU.sfx("whoosh");commit();}
+function hFinStart(want){const ids=present(),rk=ranking().filter(id=>ids.includes(id));if(rk.length<2){toast("Il faut au moins 2 joueurs connectés.");return;}
+  let Q=2;while(Q*2<=Math.min(want||H.qn,rk.length,16))Q*=2;const seeds=rk.slice(0,Q),o={16:[[0,15],[7,8],[3,12],[4,11],[1,14],[6,9],[2,13],[5,10]],8:[[0,7],[3,4],[1,6],[2,5]],4:[[0,3],[1,2]],2:[[0,1]]}[Q];
+  const mk=(a,b)=>({a,b,wa:0,wb:0,pa:0,pb:0,w:null});H.qn=Q;H.fin={Q,seeds,rounds:[o.map(([a,b])=>mk(seeds[a],seeds[b]))],third:null,chall:{},gm:{},done:false};H.stg="finals";H.r=0;H.m=0;hFinIntro();}
+function hFinIntro(){const f=H.fin,rd=f.rounds[H.r],list=finList(),base={8:"Huitième",4:"Quart",2:"Demi-finale",1:"Finale"}[rd.length];
+  const pairs=list.map(m=>[m.a,m.b]),tags=list.map((m,i)=>(rd.length>1?base+" "+(i+1):i===0?"Finale":"Petite finale")+(H.m>0?" : "+m.wa+" à "+m.wb:""));
+  const inP=new Set(pairs.flat()),solo=present().filter(id=>!inP.has(id));
+  H.cur={g:f.gm[H.r+"-"+H.m]||FG[(H.r*3+H.m)%FG.length],key:1+Math.floor(Math.random()*1e9),pairs,tags,solo,live:{},fin:{}};H.ph="intro";AU.sfx("whoosh");commit();}
+function hSwapGame(){const c=H.cur;if(!c||H.ph!=="intro")return;c.g=CAL[(CAL.indexOf(c.g)+1)%CAL.length];if(H.stg==="finals")H.fin.gm[H.r+"-"+H.m]=c.g;commit();}
+function hKick(){const c=H.cur;if(!c||H.ph!=="intro")return;AU.init();c.sa=Date.now()+5500;c.ea=c.sa+Math.round(GAMES[c.g].dur*H.spd)*1000;H.ph="play";commit();clearTimeout(hTimer);hTimer=setTimeout(hEnd,c.ea-Date.now()+2600);}
+function hEnd(){const c=H.cur;if(!c||H.ph!=="play")return;clearTimeout(hTimer);const L=liveAll(),S=id=>L[id]||0;c.res={};c.final=L;
+  const humans=[...c.pairs.flat(),...(c.solo||[])].filter(id=>H.P[id]);
+  for(const id of humans){const f=c.fin[id],p=H.P[id];if(f&&f.st)for(const k in f.st){if(!BANK.qcm[k])continue;const a=p.st[k]=p.st[k]||[0,0],b=H.cls[k]=H.cls[k]||[0,0],v=f.st[k];a[0]+=v[0]|0;a[1]+=v[1]|0;b[0]+=v[0]|0;b[1]+=v[1]|0;}
+    if(!H.best||S(id)>H.best.s)H.best={id,s:S(id),g:c.g};}
+  if(H.stg==="league"){ranking().forEach((id,i)=>H.P[id].prev=H.r>0?i+1:0);const arr=humans.slice().sort((a,b)=>S(b)-S(a)),N=arr.length;let rk=0;
+    arr.forEach((id,i)=>{if(i===0||S(id)<S(arr[i-1]))rk=i+1;const p=H.P[id],pts=N-rk+1+(rk===1?5:rk===2?3:rk===3?1:0);p.pts+=pts;p.sc+=S(id);p.j++;if(rk===1)p.w++;if(rk<=3)p.pod++;c.res[id]=[S(id),rk,pts,N];});c.order=arr;
+  }else{const f=H.fin,rd=f.rounds[H.r],seed=id=>f.seeds.indexOf(id),list=finList(),last=H.m>=2;
+    for(const m of list){const sa=S(m.a),sb=S(m.b);m.pa+=sa;m.pb+=sb;if(sa>sb)m.wa++;else if(sb>sa)m.wb++;
+      if(last)m.w=m.wa>m.wb?m.a:m.wb>m.wa?m.b:m.pa>m.pb?m.a:m.pb>m.pa?m.b:(seed(m.a)<seed(m.b)?m.a:m.b);
+      c.res[m.a]=[sa,sb,sa>sb?2:sa<sb?0:1,m.b,m.wa,m.wb,last?(m.w===m.a?1:0):-1];c.res[m.b]=[sb,sa,sb>sa?2:sb<sa?0:1,m.a,m.wb,m.wa,last?(m.w===m.b?1:0):-1];}
+    for(const id of c.solo||[]){f.chall[id]=(f.chall[id]||0)+S(id);c.res[id]=[S(id),null,-1,null];}
+    c.tags=list.map((m,i)=>(c.tags[i]||"").split(" : ")[0]+" : "+m.wa+" à "+m.wb);
+    if(last){const mk=(a,b)=>({a,b,wa:0,wb:0,pa:0,pb:0,w:null}),lo=m=>m.w===m.a?m.b:m.a;
+      if(rd.length>1){const nx=[];for(let i=0;i<rd.length;i+=2)nx.push(mk(rd[i].w,rd[i+1].w));f.rounds.push(nx);if(nx.length===1)f.third=mk(lo(rd[0]),lo(rd[1]));}else f.done=true;}}
+  H.ph="res";AU.music(null);AU.sfx("drum");setTimeout(()=>AU.sfx("win"),1000);commit();}
+function hAfterRes(){if(H.stg==="league"){H.ph="table";commit();}else if(H.m<2){H.m++;hFinIntro();}else if(H.fin.done){hPodium();}else{H.r++;H.m=0;hFinIntro();}}
+function hNext(){if(H.r+1>=H.nj)return;H.r++;hIntro();}
+function hMoreDays(d){H.nj=Math.max(H.stg==="league"?H.r+1:1,Math.min(30,H.nj+d));hSave();if($("#modal"))hSettings();hRender();Net.send(snap());}
+function hPodium(){H.ph="end";commit();AU.sfx("win");confetti(9000);}
+function podium(){const f=H.fin;if(!f||!f.done)return ranking().slice(0,3);const m=f.rounds[f.rounds.length-1][0];return[m.w,m.w===m.a?m.b:m.a,f.third?f.third.w:null].filter(Boolean);}
+
+/* -------------------------------------------------------------- affichage */
+function duelCard(a,b,o={}){const A=pl(a),B=pl(b);
+  return `<div class="duel ${o.cls||""}" data-a="${a}" data-b="${b}" style="--i:${o.i||0}">${o.tag?`<div class="dtag">${esc(o.tag)}</div>`:""}
+   <div class="side l">${avSvg(A.a)}<div class="who"><b class="nm">${esc(A.n)}</b>${o.sub?`<small>${o.sub(a)}</small>`:""}</div><div class="sc" data-s="${a}">${o.sa!=null?fmt(o.sa):"0"}</div></div>
+   <div class="mid"><span>VS</span></div>
+   <div class="side r"><div class="sc" data-s="${b}">${o.sb!=null?fmt(o.sb):"0"}</div><div class="who"><b class="nm">${esc(B.n)}</b>${o.sub?`<small>${o.sub(b)}</small>`:""}</div>${avSvg(B.a)}</div>
+   <div class="tug"><i></i></div></div>`;}
+const colsFor=n=>n<=2?1:n<=6?2:n<=18?3:4;
+function duelGrid(c,fn){const n=c.pairs.length,cols=colsFor(n);return `<div class="duels k${cols}" style="--cols:${cols}">${c.pairs.map((p,i)=>duelCard(p[0],p[1],Object.assign({i,tag:c.tags?c.tags[i]:""},fn?fn(p,i):{}))).join("")}</div>`;}
+function ctl(btns){return `<div id="ctl">${btns.map(b=>`<button class="btn ${b.c||""}" onclick="${b.f}">${b.l}</button>`).join("")}<button class="btn ic" title="Son" onclick="hSound()">${AU.on?"🔊":"🔇"}</button><button class="btn ic" title="Plein écran" onclick="hFull()">⛶</button><button class="btn ic" title="Réglages" onclick="hSettings()">⚙</button></div>`;}
+function chip(){return `<div class="hchip">Code <b>${H.code}</b> ${netBadge()} <span id="hn">${present().length} connectés</span></div>`;}
+function hSound(){AU.on=!AU.on;LS.set("pa_snd",AU.on);if(!AU.on)AU.music(null);else if(H.ph==="lobby")AU.music("lobby");hRender();}
+function hFull(){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});}
+function hCrowd(){const el=$("#crowd");if(!el)return hRender();const ids=Object.keys(H.P);el.innerHTML=ids.map(id=>`<div class="fan">${avSvg(H.P[id].a)}<b>${esc(H.P[id].n)}</b></div>`).join("");$("#cnt").textContent=ids.length?ids.length+(ids.length>1?" joueurs dans l'arène":" joueur dans l'arène"):"En attente des joueurs…";}
+function stageLabel(){return H.stg==="league"?`Journée ${H.r+1}<small>sur ${H.nj}, tous contre tous</small>`:`${roundName(H.fin.rounds[H.r].length)}<small>phase finale, manche ${H.m+1} sur 3</small>`;}
+function bracketHtml(){const f=H.fin;if(!f)return"";const M=nRounds(),cols=[];
+  for(let r=0;r<M;r++){const rd=f.rounds[r],n=f.Q>>(r+1);let h=`<div class="bcol"><h3>${roundName(n)}</h3>`;
+    for(let i=0;i<n;i++){const m=rd&&rd[i],pl2=m&&(m.wa+m.wb>0);const row=(id,s,w)=>`<div class="brow ${w?"w":m&&m.w?"l":""}">${id?avSvg(pl(id).a)+`<b>${esc(pl(id).n)}</b>`:`<b class="tbd">À déterminer</b>`}${pl2?`<span>${s}</span>`:""}</div>`;
+      h+=`<div class="bm ${r===H.r&&!(m&&m.w)?"cur":""}">${row(m&&m.a,m&&m.wa,m&&m.w&&m.w===m.a)}${row(m&&m.b,m&&m.wb,m&&m.w&&m.w===m.b)}</div>`;}
+    cols.push(h+"</div>");}
+  return `<div class="bracket b${f.Q}">${cols.join("")}</div>`;}
+function rowHtml(i,mv,id,info,sc,pt,cls){const p=pl(id);return `<div class="row ${cls||""}" style="--i:${i}"><span class="rk">${i+1}</span><span class="mv ${mv>0?"up":mv<0?"dn":""}">${mv>0?"▲"+mv:mv<0?"▼"+(-mv):""}</span>${avSvg(p.a)}<b class="nm">${esc(p.n)}</b><span class="vnd">${info}</span><span class="tsc">${sc}</span><span class="pt">${pt}</span></div>`;}
+const rowsFont=per=>Math.min(1.5,43/(Math.max(per,6)*2.78)).toFixed(2);
+function hRender(){clearInterval(hIv);const c=H.cur||{},g=c.g?GAMES[c.g]:null;let h="";document.body.className="host ph-"+H.ph;
+  if(H.ph==="lobby"){const url=location.host?location.host+location.pathname.replace(/index\.html$/,""):"la page du jeu";
+    h=`<div class="lobby"><div class="logo"><small>Première STMG</small><span>ARENA</span></div>
+      <p class="pitch">Économie, management, gestion, droit : dix journées de duels, dix jeux, puis la phase finale.</p>
+      <div class="joinbox"><div class="how"><span>Ouvre</span><b>${esc(url)}</b><span>puis tape le code</span></div><div class="code">${[...H.code].map(d=>`<i>${d}</i>`).join("")}</div><div id="qr"></div></div>
+      <div class="count" id="cnt"></div><div class="crowd" id="crowd"></div></div>`+
+      ctl([{l:"Lancer la journée "+(H.r+1),f:"hIntro()",c:"go"},{l:"+ joueurs fictifs (essai)",f:"hFake()",c:"ghost"}]);
+  }else if(H.ph==="intro"){const subs=[...new Set(H.ks.map(k=>k[0]))].map(s=>SUBJ[s].ic+" "+SUBJ[s].n).join("  "),lg=H.stg==="league";
+    h=`<div class="intro"><div class="il"><div class="day">${stageLabel()}</div>
+      <div class="gcard"><div class="gic">${g.ic}</div><h1>${g.t}</h1><div class="insp">${g.insp}</div><ol>${g.rules.map(r=>`<li>${r}</li>`).join("")}</ol><div class="gdur">${Math.round(g.dur*H.spd)} secondes de jeu<br><span>${subs}</span></div></div>
+      ${lg?`<div class="cal">${Array.from({length:H.nj},(_,i)=>`<i class="${i<H.r?"done":i===H.r?"cur":""}">${GAMES[CAL[i%CAL.length]].ic}</i>`).join("")}</div>`:""}</div>
+      <div class="ir">${lg?`<h2>${c.solo.length} joueurs, un seul classement</h2><p class="solonote">Chaque joueur marque 1 point par adversaire devancé, plus 1 point. Bonus du podium : 5, 3 et 1 points.</p><div class="crowd left">${(H.r>0?ranking().filter(id=>c.solo.includes(id)):c.solo).map((id,i)=>`<div class="fan">${avSvg(pl(id).a)}<b>${esc(pl(id).n)}</b>${H.r>0?`<small>${ord(i+1)}, ${H.P[id].pts} pts</small>`:""}</div>`).join("")}</div>`
+       :`<h2>Le tableau final</h2>${bracketHtml()}${H.fin.third&&H.fin.rounds[H.r].length===1?`<p class="solonote">Petite finale : ${esc(pl(H.fin.third.a).n)} contre ${esc(pl(H.fin.third.b).n)}</p>`:""}<p class="solonote">Chaque duel se joue en 3 manches sur 3 jeux différents. ${c.solo.length?c.solo.length+" autres joueurs disputent la Coupe des challengers.":""}</p>`}</div></div>`+
+      ctl([{l:"Coup d'envoi",f:"hKick()",c:"go"},{l:"Changer de jeu",f:"hSwapGame()",c:"ghost"}]);
+  }else if(H.ph==="play"){const lg=H.stg==="league",n=c.solo.length,per=n>12?Math.ceil(n/2):n;
+    h=`<div class="play"><div class="ptop"><div class="pl"><div class="day sm">${stageLabel()}</div></div><div class="clock" id="clk"></div><div class="pr"><b>${g.ic} ${g.t}</b><span id="tick">${lg?"La course est lancée":"Les duels sont lancés"}</span></div></div>
+      ${lg?`<div class="race ${n>12?"two":""}" id="race" style="font-size:${Math.min(1.7,43/(Math.max(per,5)*2.7)).toFixed(2)}em;height:${per*2.7}em" data-per="${per}">${c.solo.map(id=>`<div class="rr" data-id="${id}"><span class="rk"></span>${avSvg(pl(id).a)}<b class="nm">${esc(pl(id).n)}</b><div class="rb"><i></i></div><span class="rs">0</span></div>`).join("")}</div>`
+       :duelGrid(c)+(n?`<div class="chal" id="chal"></div>`:"")}<div class="cd" id="cd"></div></div>`+ctl([{l:"Arrêter la manche",f:"hEnd()",c:"ghost"}]);
+  }else if(H.ph==="res"&&H.stg==="league"){const o=c.order||[],rest=o.slice(3),two=rest.length>9,half=two?Math.ceil(rest.length/2):rest.length,P3=[o[1],o[0],o[2]],cl=["p2","p1","p3"],lb=["2","1","3"];
+    const row=(id,i)=>rowHtml(i,0,id,"",fmt(c.res[id][0]),"+"+c.res[id][2],"");
+    h=`<div class="play res"><div class="ptop"><div class="pl"><div class="day sm">${stageLabel()}</div></div><div class="rt">Résultats</div><div class="pr"><b>${g.ic} ${g.t}</b><span>${o[0]?esc(pl(o[0]).n)+" remporte la journée":""}</span></div></div>
+      <div class="jres"><div class="podium">${P3.map((id,i)=>id?`<div class="pod ${cl[i]}">${avSvg(pl(id).a)}<b>${esc(pl(id).n)}</b><em>${fmt(c.res[id][0])} pts de jeu, +${c.res[id][2]}</em><div class="stepb">${lb[i]}</div></div>`:"").join("")}</div>
+      <div class="rows ${two?"two":""}" style="font-size:${rowsFont(half)}em"><div>${rest.slice(0,half).map((id,i)=>row(id,i+3)).join("")}</div>${two?`<div>${rest.slice(half).map((id,i)=>row(id,i+3+half)).join("")}</div>`:""}</div></div></div>`+
+      ctl([{l:"Voir le classement général",f:"hAfterRes()",c:"go"}]);
+  }else if(H.ph==="res"){const last=H.m>=2,list=0;
+    h=`<div class="play res ${last?(H.fin.done?"serie fin":"serie"):""}"><div class="ptop"><div class="pl"><div class="day sm">${stageLabel()}</div></div><div class="rt">${last?"Verdict":"Résultats"}</div><div class="pr"><b>${g.ic} ${g.t}</b><span>${last?"Fin des 3 manches":"Manche "+(H.m+1)+" sur 3"}</span></div></div>
+      ${duelGrid(c,p=>{const L=c.final||{},sa=L[p[0]]||0,sb=L[p[1]]||0,ra=c.res[p[0]]||[];const wa=last?ra[6]===1:ra[2]===2,wb=last?ra[6]===0:ra[2]===0;return{sa,sb,cls:wa?"wa":wb?"wb":"dr"};})}
+      ${c.solo&&c.solo.length?`<div class="chal">${chalHtml()}</div>`:""}</div>`+
+      ctl([{l:!last?"Manche "+(H.m+2)+" sur 3":H.fin.done?"Podium et récompenses":"Tour suivant",f:"hAfterRes()",c:"go"}]);
+  }else if(H.ph==="table"){const rk=ranking(),n=rk.length,last=H.r+1>=H.nj,two=n>10,half=two?Math.ceil(n/2):n,np=present().length,Q=Math.min(H.qn,n);
+    const row=(id,i)=>{const p=H.P[id];return rowHtml(i,p.prev?p.prev-(i+1):0,id,p.w+" victoire"+(p.w>1?"s":"")+", "+p.pod+" podium"+(p.pod>1?"s":""),fmt(p.sc),p.pts,i<Q?"qual":"");};
+    h=`<div class="table"><div class="ptop"><div class="pl"><div class="day sm">Classement<small>après la journée ${H.r+1} sur ${H.nj}</small></div></div><div class="rt"></div><div class="pr"><b>${last?"Championnat terminé : combien de qualifiés ?":"Zone de qualification : les "+Q+" premiers"}</b><span>Départage en cas d'égalité : total des points de jeu.</span></div></div>
+      <div class="rows ${two?"two":""}" style="font-size:${rowsFont(half)}em"><div>${rk.slice(0,half).map(row).join("")}</div>${two?`<div>${rk.slice(half).map((id,i)=>row(id,i+half)).join("")}</div>`:""}</div></div>`+
+      ctl(last?[16,8,4,2].filter(q=>q<=np&&(q>2||np<4)).map((q,i)=>({l:"Phase finale à "+q,f:"hFinStart("+q+")",c:i===0||q===H.qn?"go":""})).concat([{l:"+ 1 journée",f:"hMoreDays(1)",c:"ghost"}]):[{l:"Journée "+(H.r+2),f:"hNext()",c:"go"}]);
+  }else if(H.ph==="end"){const pod=podium(),f=H.fin,aw=[];
+    if(f){let b=null;for(const id in f.chall)if(H.P[id]&&(!b||f.chall[id]>f.chall[b]))b=id;if(b)aw.push(["🏅","Coupe des challengers",b,fmt(f.chall[b])+" points"]);}
+    if(H.best&&H.P[H.best.id])aw.push(["🚀","Record sur une manche",H.best.id,fmt(H.best.s)+" points à "+GAMES[H.best.g].t]);
+    const mv=ranking().slice().sort((a,b)=>H.P[b].w-H.P[a].w)[0];if(mv&&H.P[mv].w)aw.push(["🥇","Le plus de journées gagnées",mv,H.P[mv].w+" victoire"+(H.P[mv].w>1?"s":"")+" en championnat"]);
+    for(const s in SUBJ){let b=null,br=0;for(const id in H.P){let o=0,t=0;for(const k in H.P[id].st)if(k[0]===s){o+=H.P[id].st[k][0];t+=H.P[id].st[k][1];}if(t>=6&&o/t>br){br=o/t;b=id;}}if(b)aw.push([SUBJ[s].ic,"As en "+SUBJ[s].n.toLowerCase(),b,Math.round(br*100)+" % de réussite"]);}
+    const P3=[pod[1],pod[0],pod[2]],cl=["p2","p1","p3"],lb=["2","1","3"];
+    h=`<div class="end"><div class="logo sm"><small>Première STMG</small><span>ARENA</span></div><h1 class="champ">${pod[0]?esc(pl(pod[0]).n)+" remporte l'Arena":"Fin du championnat"}</h1>
+      <div class="podium">${P3.map((id,i)=>id?`<div class="pod ${cl[i]}">${avSvg(pl(id).a)}<b>${esc(pl(id).n)}</b><div class="stepb">${lb[i]}</div></div>`:"").join("")}</div>
+      <div class="awards">${aw.map(a=>`<div class="aw"><span>${a[0]}</span><div><small>${a[1]}</small><b>${esc(pl(a[2]).n)}</b><i>${a[3]}</i></div></div>`).join("")}</div></div>`+
+      ctl([{l:"Bilan de la classe",f:"hBilan()",c:"go"}]);}
+  app().innerHTML=chip()+h;
+  if(H.ph==="lobby"){hCrowd();hQr();AU.music("lobby");}
+  if(H.ph==="play"){hTickN=0;hIv=setInterval(hLive,250);hLive();}
+  if(H.ph==="intro"||H.ph==="table"||H.ph==="res")AU.music(H.ph==="res"?null:"lobby");
+}
+function chalHtml(L){const c=H.cur,l=L||c.final||{};const top=(c.solo||[]).slice().sort((a,b)=>(l[b]||0)-(l[a]||0)).slice(0,6);return `<b>Coupe des challengers</b>`+top.map((id,i)=>`<span>${i+1}. ${avSvg(pl(id).a)} ${esc(pl(id).n)} <i>${fmt(l[id]||0)}</i></span>`).join("");}
+function hQr(){const el=$("#qr");if(!el||!window.qrcode||!location.host)return;try{const q=qrcode(0,"M");q.addData(location.origin+location.pathname+"?c="+H.code);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});}catch(e){}}
+
+/* Mise à jour en direct pendant une manche : scores, jauges, chrono, commentaires */
+function hLive(){const c=H.cur;if(!c||H.ph!=="play")return;const t=Date.now(),cd=$("#cd"),clk=$("#clk");hTickN++;
+  if(t<c.sa){const s=Math.ceil((c.sa-t)/1000);const txt=s>3?"Prêts ?":String(s);if(cd.textContent!==txt){cd.textContent=txt;cd.className="cd on";void cd.offsetWidth;cd.classList.add("bump");if(s<=3)AU.sfx("beep");}clk.textContent=Math.round((c.ea-c.sa)/1000);return;}
+  if(cd.classList.contains("on")){cd.textContent="Jouez !";cd.className="cd go";AU.sfx("go");AU.music("play");setTimeout(()=>{cd.className="cd";},900);}
+  const left=Math.max(0,Math.ceil((c.ea-t)/1000));if(clk.textContent!==String(left)){clk.textContent=left;if(left<=10&&left>0){clk.classList.add("hot");AU.sfx("beep");if(left===10)AU.music("rush");}}
+  if(left<=0&&!clk.dataset.end){clk.dataset.end=1;clk.textContent="Fin";AU.music(null);AU.sfx("end");}
+  for(const id of [...c.pairs.flat(),...(c.solo||[])]){const p=H.P[id];if(p&&p.fake&&left>0&&hTickN%4===0&&Math.random()<.55)c.live[id]=(c.live[id]||0)+Math.round(8+Math.random()*42*p.sk);}
+  if(hTickN%2)return;const L=liveAll(),race=$("#race");
+  if(race){const per=+race.dataset.per,rows=$$(".rr",race),ids=rows.map(r=>r.dataset.id),prev=race._o||ids,o=ids.slice().sort((a,b)=>(L[b]||0)-(L[a]||0)||prev.indexOf(a)-prev.indexOf(b)),mx=Math.max(1,L[o[0]]||0);race._o=o;
+    rows.forEach(r=>{const id=r.dataset.id,i=o.indexOf(id),sc=L[id]||0;r.style.transform=`translate(${i>=per?"calc(100% + 2em)":"0"},${(i%per)*2.7}em)`;r.className="rr"+(i<3&&sc>0?" t"+(i+1):"");r.firstElementChild.textContent=i+1;$(".rb i",r).style.width=(sc/mx*100)+"%";const e=$(".rs",r);if(e.textContent!==fmt(sc))e.textContent=fmt(sc);});
+    if(hTickN%18===0&&left>3&&o.length>1){const a=pl(o[0]).n,b=pl(o[1]).n,gap=(L[o[0]]||0)-(L[o[1]]||0),k=3+Math.floor(Math.random()*Math.max(1,o.length-3)),T=[gap<50?`${a} et ${b} au coude à coude pour la première place !`:`${a} mène la course avec ${gap} points d'avance.`,`${b} est en embuscade derrière ${a}.`,o[k]?`${pl(o[k]).n} pointe à la ${ord(k+1)} place.`:`${a} tient la tête.`];
+      const tk=$("#tick");tk.textContent=T[Math.floor(Math.random()*T.length)];tk.classList.remove("in");void tk.offsetWidth;tk.classList.add("in");}
+    const hn0=$("#hn");if(hn0)hn0.textContent=present().length+" connectés";return;}
+  $$(".duel").forEach(d=>{const a=d.dataset.a,b=d.dataset.b,sa=L[a]||0,sb=L[b]||0,ea=d.querySelector(`[data-s="${a}"]`),eb=d.querySelector(`[data-s="${b}"]`);
+    if(ea.textContent!==fmt(sa)){ea.textContent=fmt(sa);ea.classList.remove("pop");void ea.offsetWidth;ea.classList.add("pop");}
+    if(eb.textContent!==fmt(sb)){eb.textContent=fmt(sb);eb.classList.remove("pop");void eb.offsetWidth;eb.classList.add("pop");}
+    d.style.setProperty("--sh",(sa+sb?sa/(sa+sb)*100:50)+"%");const was=d.dataset.lead||"",nowL=sa>sb?"a":sb>sa?"b":"";
+    if(nowL!==was){d.dataset.lead=nowL;d.classList.toggle("la",nowL==="a");d.classList.toggle("lb",nowL==="b");if(was&&nowL&&left>0){d.classList.remove("flip");void d.offsetWidth;d.classList.add("flip");}}});
+  const ch=$("#chal");if(ch)ch.innerHTML=chalHtml(L);
+  if(hTickN%18===0&&left>3){const p=c.pairs[Math.floor(Math.random()*c.pairs.length)],sa=L[p[0]]||0,sb=L[p[1]]||0,A=pl(sa>=sb?p[0]:p[1]).n,B=pl(sa>=sb?p[1]:p[0]).n,gap=Math.abs(sa-sb);
+    const T=gap<60?[`Duel ultra serré entre ${A} et ${B} !`,`${A} et ${B} se rendent coup pour coup.`,`Rien n'est joué entre ${A} et ${B}.`]:gap>350?[`${A} prend le large face à ${B} !`,`${B} doit réagir : ${A} s'envole.`]:[`${A} mène devant ${B}.`,`${A} garde l'avantage, ${B} s'accroche.`,`${B} est à ${gap} points de ${A}.`];
+    const tk=$("#tick");tk.textContent=T[Math.floor(Math.random()*T.length)];tk.classList.remove("in");void tk.offsetWidth;tk.classList.add("in");}
+  const hn=$("#hn");if(hn)hn.textContent=present().length+" connectés";}
+
+/* ------------------------------------------------------- réglages et bilan */
+function modal(html){closeModal();const d=document.createElement("div");d.id="modal";d.innerHTML=`<div class="mbox">${html}<div class="mfoot"><button class="btn go" onclick="closeModal()">Fermer</button></div></div>`;d.onclick=e=>{if(e.target===d)closeModal();};document.body.appendChild(d);}
+function closeModal(){const m=$("#modal");if(m)m.remove();}
+function hSettings(){const safe=["lobby","table","end"].includes(H.ph);
+  modal(`<h2>Réglages de l'arène</h2>
+   <h3>Chapitres en jeu</h3>${Object.keys(SUBJ).map(s=>`<div class="chs"><b class="tg s${s}">${SUBJ[s].ic} ${SUBJ[s].n}</b>${CHAPS.filter(c=>c[0][0]===s).map(c=>`<label class="ch"><input type="checkbox" ${H.ks.includes(c[0])?"checked":""} onchange="hChap('${c[0]}',this.checked)"> ${c[0].slice(1)}. ${c[1]}</label>`).join("")}</div>`).join("")}
+   <h3>Format du championnat</h3><div class="seg"><span class="pchip">Journées : <b>${H.nj}</b></span>${H.stg==="league"?`<button class="btn ghost" onclick="hMoreDays(-1)">− 1</button><button class="btn ghost" onclick="hMoreDays(1)">+ 1</button>`:""}<span class="pchip">Qualifiés :</span>${[16,8,4,2].map(q=>`<button class="btn ${H.qn===q?"go":"ghost"}" onclick="H.qn=${q};hSave();hSettings();hRender()">${q}</button>`).join("")}</div><h3>Durée des manches</h3><div class="seg">${[[.75,"Courtes"],[1,"Normales"],[1.3,"Longues"]].map(([v,l])=>`<button class="btn ${H.spd===v?"go":"ghost"}" onclick="H.spd=${v};hSave();hSettings()">${l}</button>`).join("")}</div>
+   <h3>Ambiance</h3><label class="ch"><input type="checkbox" ${H.react?"checked":""} onchange="H.react=this.checked;hSave()"> Afficher les réactions envoyées par les élèves</label>
+   <h3>Joueurs (${Object.keys(H.P).length})</h3><div class="plist">${Object.keys(H.P).map(id=>`<span class="pchip">${esc(H.P[id].n)}${safe?` <button onclick="hKickOut('${id}')" title="Retirer">✕</button>`:""}</span>`).join("")||"Aucun joueur pour l'instant."}</div>
+   <h3>Tournoi</h3><div class="seg">${H.stg==="league"&&H.ph==="table"?`<button class="btn ghost" onclick="closeModal();hFinStart()">Passer tout de suite à la phase finale (${H.qn} qualifiés)</button>`:""}
+    ${H.ph==="table"||H.ph==="res"?`<button class="btn ghost" onclick="closeModal();hPodium()">Terminer et afficher le podium</button>`:""}
+    <button class="btn ghost" onclick="hBilan()">Bilan de la classe</button><button class="btn warn" onclick="hReset()">Nouveau championnat</button></div>
+   <p class="hint">Le championnat est enregistré sur cet ordinateur à chaque étape : vous pouvez fermer la page et le reprendre un autre jour avec le même code (${H.code}). Les élèves retrouvent leur avatar en rouvrant la page sur le même iPad.</p>`);}
+function hChap(k,on){if(on&&!H.ks.includes(k))H.ks.push(k);if(!on){if(H.ks.length<=1){toast("Gardez au moins un chapitre.");hSettings();return;}H.ks=H.ks.filter(x=>x!==k);}H.ks.sort((a,b)=>CHAPS.findIndex(c=>c[0]===a)-CHAPS.findIndex(c=>c[0]===b));hSave();}
+function hKickOut(id){delete H.P[id];hSave();hSettings();hRender();Net.send(snap());}
+function hReset(){if(!confirm("Effacer ce championnat et en créer un nouveau ?"))return;closeModal();clearTimeout(hTimer);LS.del("pa_host");hostStart(true);}
+function hFake(){const N=["Léa","Noah","Inès","Tom","Jade","Lucas","Zoé","Enzo","Manon","Hugo","Lina","Nathan"];const n=Object.keys(H.P).length;for(let i=0;i<6;i++)hAdd("fk"+(n+i),N[(n+i)%N.length]+(n+i>=N.length?" "+(n+i):""),avRand(),true);hCrowd();hSave();Net.send(snap());}
+function hBilan(){const rows=CHAPS.filter(c=>H.cls[c[0]]&&H.cls[c[0]][1]).map(c=>{const v=H.cls[c[0]],p=Math.round(v[0]/v[1]*100);return[c,p,v[1]];});
+  const subj=Object.keys(SUBJ).map(s=>{let o=0,t=0;for(const k in H.cls)if(k[0]===s){o+=H.cls[k][0];t+=H.cls[k][1];}return t?[s,Math.round(o/t*100)]:null;}).filter(Boolean);
+  const weak=rows.slice().sort((a,b)=>a[1]-b[1]).slice(0,3);
+  modal(`<h2>Bilan de la classe</h2>${rows.length?`<div class="bil">${subj.map(([s,p])=>`<div class="bs"><b class="tg s${s}">${SUBJ[s].ic} ${SUBJ[s].n}</b><div class="bar"><i style="width:${p}%"></i></div><span>${p} %</span></div>`).join("")}</div>
+   <h3>Par chapitre</h3><div class="bil">${rows.map(([c,p,n])=>`<div class="bs sm"><b>${SUBJ[c[0][0]].n} ${c[0].slice(1)}. ${c[1]}</b><div class="bar"><i style="width:${p}%"></i></div><span>${p} % <small>(${n} réponses)</small></span></div>`).join("")}</div>
+   <h3>À retravailler en priorité</h3><p>${weak.map(([c,p])=>`${SUBJ[c[0][0]].n} ${c[0].slice(1)}, ${c[1]} (${p} %)`).join(" ; ")}.</p>`:"<p>Le bilan se remplit au fil des manches jouées.</p>"}`);}
+
+async function hostStart(fresh){const saved=LS.get("pa_host",null);if(!fresh&&saved&&saved.code){for(const k in H)delete H[k];Object.assign(H,saved);if(H.ph==="play"||H.ph==="intro"){if(H.stg==="finals")H.ph="intro";else if(H.r===0)H.ph="lobby";else{H.r--;H.ph="table";}}}
+  else hNew();
+  LS.set("pa_role","host");document.body.className="host";app().innerHTML=`<div class="center"><div class="logo sm"><small>Première STMG</small><span>ARENA</span></div><p>Ouverture de l'arène…</p></div>`;
+  await Net.open(H.code,hMsg);clearInterval(hBeat);let bn=0;hBeat=setInterval(()=>{if(bn++%3===0)Net.send(snap());if(H.ph==="play"&&H.cur)Net.send({t:"L",k:H.cur.key,l:liveAll()});},1000);
+  if(Net.mode==="error")toast("Connexion temps réel impossible : vérifiez le réseau, puis rechargez la page.");
+  document.addEventListener("keydown",e=>{if(e.code==="Space"&&!$("#modal")&&document.activeElement.tagName!=="INPUT"){e.preventDefault();const b=$("#ctl .btn.go");if(b)b.click();}});
+  commit();}
+
+/* ======================================================================
+   7) JOUEUR — l'iPad de l'élève : avatar, duels, résultats, corrections
+   ====================================================================== */
+const ME=LS.get("pa_me",null)||{id:Math.random().toString(36).slice(2,9),n:"",a:avRand()};
+let PS=null,pKey="",pRun=null,pLive={},pCode="",pBeat=null,pCd=null,pLastR=0;
+const saveMe=()=>LS.set("pa_me",ME);
+const pinfo=id=>id==="BOT"?{n:"Robo-Prof",a:"bot"}:PS&&PS.P[id]?{n:PS.P[id][0],a:PS.P[id][1]}:{n:"?",a:[0,0,0,0,0,0]};
+const myPair=()=>PS&&PS.pairs?PS.pairs.findIndex(p=>p.includes(ME.id)):-1;
+const myOpp=()=>{const i=myPair();if(i<0)return null;const p=PS.pairs[i];return p[0]===ME.id?p[1]:p[0];};
+const myRank=()=>PS?PS.T.findIndex(t=>t[0]===ME.id)+1:0;
+const LOGO=`<div class="logo sm"><small>Première STMG</small><span>ARENA</span></div>`;
+
+function home(){document.body.className="pl";const q=new URLSearchParams(location.search).get("c")||"",saved=LS.get("pa_host",null),last=LS.get("pa_code","");
+  app().innerHTML=`<div class="home">${LOGO.replace(" sm","")}<p class="pitch">Dix journées de duels, dix jeux, une phase finale. Que le meilleur gagne.</p>
+   <div class="hcard"><label for="jc">Code de l'arène, affiché au tableau</label><div class="hrow"><input id="jc" inputmode="numeric" maxlength="4" placeholder="0000" value="${esc(q||last)}"><button class="btn go" onclick="pEnter()">Entrer</button></div></div>
+   <div class="hlinks"><button class="btn ghost" onclick="solo()">S'entraîner en solo</button><button class="btn ghost" onclick="hostStart(true)">Professeur : ouvrir une arène</button>
+   ${saved&&saved.code?`<button class="btn ghost" onclick="hostStart(false)">Professeur : reprendre le championnat ${esc(saved.code)}</button>`:""}</div></div>`;
+  $("#jc").addEventListener("keydown",e=>{if(e.key==="Enter")pEnter();});}
+function pEnter(){const v=($("#jc").value||"").replace(/\D/g,"");if(v.length!==4){toast("Le code comporte 4 chiffres.");return;}AU.init();pCode=v;LS.set("pa_code",v);builder(()=>pConnect());}
+
+/* ------------------------------------------------------- atelier d'avatar */
+function builder(done){document.body.className="pl";
+  app().innerHTML=`<div class="builder"><h1>Crée ton champion</h1><div class="bprev" id="bp"></div>
+   <input id="bn" maxlength="12" placeholder="Ton prénom" value="${esc(ME.n)}" autocomplete="off">
+   <div class="bgrid">${AV.lab.map((l,i)=>`<div class="bf"><button class="btn ic" onclick="bStep(${i},-1)">◀</button><span>${l}</span><button class="btn ic" onclick="bStep(${i},1)">▶</button></div>`).join("")}</div>
+   <div class="hrow"><button class="btn ghost" onclick="bRand()">🎲 Au hasard</button><button class="btn go" id="bgo">Entrer dans l'arène</button></div></div>`;
+  const draw=()=>{$("#bp").innerHTML=avSvg(ME.a,"big");};draw();
+  window.bStep=(i,d)=>{ME.a[i]=(ME.a[i]+d+AV.n[i])%AV.n[i];AU.sfx("tap");draw();};window.bRand=()=>{ME.a=avRand();AU.sfx("pop");draw();};
+  $("#bgo").onclick=()=>{const n=$("#bn").value.trim();if(!n){toast("Écris ton prénom pour entrer.");$("#bn").focus();return;}ME.n=n.slice(0,12);saveMe();done();};}
+
+/* -------------------------------------------------------------- connexion */
+async function pConnect(){PS=null;pKey="";app().innerHTML=`<div class="center">${avSvg(ME.a,"big bob")}<h2>Connexion à l'arène ${esc(pCode)}…</h2></div>`;
+  await Net.open(pCode,pMsg);const hello=()=>Net.send({t:"J",id:ME.id,n:ME.n,a:ME.a});hello();setTimeout(hello,800);
+  clearInterval(pBeat);pBeat=setInterval(()=>{if(!PS||!PS.P[ME.id])hello();else Net.send({t:"h",id:ME.id});if(PS&&Date.now()-pLastR>9000&&!(pRun&&pRun.c&&!pRun.c.over))warnNet(true);},3000);
+  setTimeout(()=>{if(!PS)app().innerHTML=`<div class="center">${avSvg(ME.a,"big")}<h2>Aucune arène trouvée avec le code ${esc(pCode)}</h2><p>Vérifie le code affiché au tableau, ou attends que ton professeur ouvre l'arène.</p><button class="btn go" onclick="home()">Changer de code</button></div>`;},9000);}
+function warnNet(on){let w=$("#netw");if(on&&!w){w=document.createElement("div");w.id="netw";w.textContent="Connexion perdue, nouvelle tentative…";document.body.appendChild(w);}else if(!on&&w)w.remove();}
+function pMsg(m){if(!m||!m.t)return;
+  if(m.t==="S"){pLastR=Date.now();warnNet(false);const o=m.now-Date.now();OFF=PS?OFF*.6+o*.4:o;PS=m;if(!m.P[ME.id])Net.send({t:"J",id:ME.id,n:ME.n,a:ME.a});
+    const k=[m.ph,m.stg,m.r,m.m,m.key,m.g,!!m.P[ME.id]].join("|");if(k!==pKey){pKey=k;pRender();}else if(m.ph==="lobby"){const e=$("#lc");if(e)e.textContent=Object.keys(m.P).length;}}
+  else if(m.t==="L"){if(PS&&m.k===PS.key)pLive=m.l;}}
+const reacts=()=>`<div class="reacts">${["🔥","👏","😱","😂","💪","🥶"].map(e=>`<button onclick="pReact('${e}',this)">${e}</button>`).join("")}</div><p class="hint">Envoie une réaction sur l'écran de la classe</p>`;
+let pRt=0;function pReact(e,b){if(Date.now()-pRt<1200)return;pRt=Date.now();Net.send({t:"R",id:ME.id,e});AU.sfx("pop");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
+const stageTxt=()=>PS.stg==="league"?`Journée ${PS.r+1} sur ${PS.nj}`:`${PS.rn}, manche ${PS.m+1} sur 3`;
+
+function pRender(){clearInterval(pCd);const s=PS,g=s.g?GAMES[s.g]:null;document.body.className="pl";
+  if(s.ph!=="play"&&pRun&&pRun.c&&!pRun.c.over)pRun.c.stop();
+  if(!s.P[ME.id]){app().innerHTML=`<div class="center">${avSvg(ME.a,"big bob")}<h2>Inscription en cours…</h2></div>`;return;}
+  if(s.ph==="lobby"){app().innerHTML=`<div class="center">${avSvg(ME.a,"big bob")}<h1>${esc(ME.n)}, tu es dans l'arène</h1><p><b id="lc">${Object.keys(s.P).length}</b> joueurs inscrits. Le championnat démarre bientôt, regarde le tableau.</p>
+    <button class="btn ghost" onclick="builder(()=>{pKey='';Net.send({t:'J',id:ME.id,n:ME.n,a:ME.a});pRender();})">Modifier mon avatar</button>${reacts()}</div>`;return;}
+  if(s.ph==="intro"){const o=myOpp(),i=myPair();
+    if(o){const O=pinfo(o),tg=s.tags?s.tags[i]:"";app().innerHTML=`<div class="vsw"><div class="vst">${tg?esc(tg.split(" : ")[0])+", manche "+(s.m+1)+" sur 3":stageTxt()}</div><div class="vs"><div class="vsp">${avSvg(ME.a,"big")}<b>${esc(ME.n)}</b></div><span class="vsx">VS</span><div class="vsp">${avSvg(O.a,"big")}<b>${esc(O.n)}</b></div></div>
+      <div class="gmini"><h2>${g.ic} ${g.t}</h2><ol>${g.rules.map(r=>`<li>${r}</li>`).join("")}</ol></div><p class="hint">Tiens-toi prêt : le coup d'envoi est donné au tableau.</p></div>`;AU.sfx("whoosh");}
+    else if(s.solo&&s.solo.includes(ME.id))app().innerHTML=`<div class="vsw"><div class="vst">${s.stg==="league"?stageTxt():"Coupe des challengers"}</div>${avSvg(ME.a,"big bob")}<div class="gmini"><h2>${g.ic} ${g.t}</h2><ol>${g.rules.map(r=>`<li>${r}</li>`).join("")}</ol></div><p class="hint">${s.stg==="league"?"Tous contre tous : vise la meilleure place de la classe. Le coup d'envoi est donné au tableau.":"Tu ne joues pas le titre, mais chaque point compte pour la Coupe des challengers."}</p></div>`;
+    else app().innerHTML=`<div class="center">${avSvg(ME.a,"big bob")}<h2>Les duels de cette manche sont déjà tirés</h2><p>Tu entres en jeu à la prochaine.</p></div>`;return;}
+  if(s.ph==="play"){pPlay();return;}
+  if(s.ph==="res"){const r=s.res&&s.res[ME.id],mine=pRun&&pRun.key===s.key&&pRun.res;
+    if(!r){app().innerHTML=`<div class="center">${avSvg(ME.a,"big")}<h2>Résultats au tableau</h2>${reacts()}</div>`;return;}
+    if(s.stg==="league"){const [sc,rk,pts,N]=r;if(rk<=3){AU.sfx("win");confetti(2600);}
+      app().innerHTML=`<div class="resw o${rk<=3?2:1}"><h1>${rk===1?"Journée gagnée !":ord(rk)+" sur "+N}</h1>${avSvg(ME.a,"big")}<p class="big">${sc} points</p>
+       <p class="gain">+${pts} points au classement général. Tu es ${ord(myRank())} du championnat.</p>${mine?corrHtml(mine.errs):""}${reacts()}</div>`;return;}
+    const [sc,os,o,opp,wa,wb,q]=r,O=opp?pinfo(opp):null,head=q===1?"Qualifié !":q===0?"Éliminé":o===2?"Manche gagnée":o===1?"Manche nulle":o===0?"Manche perdue":"Manche terminée";
+    if(o===2||q===1){AU.sfx("win");confetti(2600);}
+    app().innerHTML=`<div class="resw o${q===1?2:q===0?0:o}"><h1>${head}</h1><div class="vs">
+      <div class="vsp">${avSvg(ME.a,"big")}<b>${esc(ME.n)}</b><em>${sc}</em></div>${O?`<span class="vsx">VS</span><div class="vsp">${avSvg(O.a,"big")}<b>${esc(O.n)}</b><em>${os}</em></div>`:""}</div>
+      <p class="gain">${O?"Manches : "+wa+" à "+wb+". "+(q===1?"Tu passes au tour suivant.":q===0?"Tu rejoins la Coupe des challengers.":"Encore "+(2-s.m)+" manche"+(2-s.m>1?"s":"")+" pour faire la différence."):sc+" points pour la Coupe des challengers."}</p>
+      ${mine?corrHtml(mine.errs):""}${reacts()}</div>`;return;}
+  if(s.ph==="table"){const rk=myRank(),top=s.T.slice(0,8),me=s.T[rk-1];
+    const row=(t,i)=>`<div class="row ${t[0]===ME.id?"me":""}"><span class="rk">${i}</span>${avSvg(pinfo(t[0]).a)}<b class="nm">${esc(pinfo(t[0]).n)}</b><span class="pt">${t[1]}</span></div>`;
+    app().innerHTML=`<div class="tabw"><h1>Tu es ${ord(rk)}</h1><p class="gain">${me?me[1]+" point"+(me[1]>1?"s":"")+" au classement, "+me[5]+" points de jeu":""}</p><div class="rows">${top.map((t,i)=>row(t,i+1)).join("")}${rk>8?`<div class="gap">…</div>`+row(me,rk):""}</div>${reacts()}</div>`;return;}
+  if(s.ph==="end"){const pod=s.pod||[],pi=pod.indexOf(ME.id);if(pi===0){AU.sfx("win");confetti(7000);}
+    app().innerHTML=`<div class="center">${avSvg(ME.a,"big bob")}<h1>${pi===0?"Tu remportes l'Arena !":pi===1?"Finaliste, bravo !":pi===2?"Sur le podium !":"Championnat terminé"}</h1>
+     <p>${pod[0]?"Vainqueur : "+esc(pinfo(pod[0]).n)+". ":""}${pi<0?"Tu termines "+ord(myRank())+" du championnat.":""}</p><button class="btn ghost" onclick="solo()">S'entraîner en solo</button>${reacts()}</div>`;return;}
+}
+function corrHtml(errs){if(!errs||!errs.length)return `<div class="corr ok"><b>Sans faute sur cette manche.</b></div>`;
+  return `<div class="corr"><b>À revoir</b>${errs.slice(0,8).map(e=>`<div><span>${esc(e[0])}</span><em>${esc(e[1])}</em></div>`).join("")}</div>`;}
+
+function pPlay(){const s=PS,key=s.key;if(pRun&&pRun.key===key)return;const inGame=myPair()>=0||(s.solo&&s.solo.includes(ME.id));
+  if(!inGame||s.ea-now()<12000){app().innerHTML=`<div class="center">${avSvg(ME.a,"big bob")}<h2>Manche en cours</h2><p>Tu entres en jeu à la prochaine. Suis les duels au tableau.</p></div>`;return;}
+  const opp=myOpp(),g=GAMES[s.g];pRun={key,res:null,c:null};pLive={};
+  const start=()=>{clearInterval(pCd);if(!PS||PS.key!==key||PS.ph!=="play"||pRun.key!==key)return;AU.sfx("go");
+    pRun.c=runGame(app(),s.g,key,s.ks,s.ea,{me:ME,opp:opp?pinfo(opp):null,live:c=>{if(opp)return pLive[opp]||0;const v=Object.keys(pLive).filter(k=>k!=="BOT"&&k!==ME.id).map(k=>pLive[k]);return ord(1+v.filter(x=>x>c.score).length)+" sur "+(v.length+1);},onEnd:c=>{clearInterval(pRun.iv);pRun.res={s:c.score,errs:c.errs};
+      const f={t:"f",id:ME.id,k:key,s:c.score,st:c.st};Net.send(f);setTimeout(()=>Net.send(f),600);setTimeout(()=>Net.send(f),1300);
+      app().innerHTML=`<div class="center">${avSvg(ME.a,"big bob")}<h1>Temps écoulé</h1><p class="big">${c.score} points</p><p>Verdict au tableau…</p></div>`;}});
+    pRun.iv=setInterval(()=>{if(pRun.c&&!pRun.c.over)Net.send({t:"p",id:ME.id,k:key,s:pRun.c.score});},1300+Math.random()*500);};
+  const w=s.sa-now();if(w<=150){start();return;}
+  app().innerHTML=`<div class="center cdw"><h2>${g.ic} ${g.t}</h2><div class="cdn" id="cdn"></div><p>${opp?"Face à "+esc(pinfo(opp).n):"Coupe des challengers"}</p></div>`;
+  const el=$("#cdn");let lastN="";pCd=setInterval(()=>{const l=s.sa-now();if(l<=0){start();return;}const n=String(Math.min(5,Math.ceil(l/1000)));if(n!==lastN){lastN=n;el.textContent=n>3?"Prêt ?":n;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");if(n<=3)AU.sfx("beep");}},80);}
+
+/* ---------------------------------------------------- entraînement en solo */
+let soloKs=null;
+function solo(){Net.close();clearInterval(pBeat);PS=null;OFF=0;document.body.className="pl";soloKs=soloKs||CHAPS.map(c=>c[0]);const on=s=>soloKs.some(k=>k[0]===s);
+  app().innerHTML=`<div class="solo">${LOGO}<h1>Entraînement en solo</h1><div class="sch">${Object.keys(SUBJ).map(s=>`<button class="tg s${s} ${on(s)?"":"off"}" onclick="soloT('${s}')">${SUBJ[s].ic} ${SUBJ[s].n}</button>`).join("")}</div>
+   <div class="gtiles">${CAL.map(id=>`<button class="gtile" onclick="soloGo('${id}')"><span>${GAMES[id].ic}</span><b>${GAMES[id].t}</b><small>${GAMES[id].insp}</small></button>`).join("")}</div><button class="btn ghost" onclick="home()">Retour à l'accueil</button></div>`;}
+function soloT(s){const has=soloKs.some(k=>k[0]===s);if(has){const rest=soloKs.filter(k=>k[0]!==s);if(!rest.length){toast("Garde au moins une matière.");return;}soloKs=rest;}else soloKs=soloKs.concat(CHAPS.map(c=>c[0]).filter(k=>k[0]===s));solo();}
+function soloGo(id){AU.init();AU.sfx("go");const g=GAMES[id];runGame(app(),id,Math.floor(Math.random()*1e9),soloKs,Date.now()+g.dur*1000,{me:ME,opp:null,onEnd:c=>{const best=LS.get("pa_best",{}),rec=c.score>(best[id]||0);if(rec){best[id]=c.score;LS.set("pa_best",best);confetti(2200);}
+  app().innerHTML=`<div class="resw o1"><h1>${g.ic} ${g.t}</h1><p class="big">${c.score} points</p><p class="gain">${rec?"Nouveau record personnel !":"Ton record : "+best[id]+" points"}</p>${corrHtml(c.errs)}
+   <div class="hrow"><button class="btn go" onclick="soloGo('${id}')">Rejouer</button><button class="btn ghost" onclick="solo()">Autre jeu</button></div></div>`;}});}
+
+/* ----------------------------------------------------------------- départ */
+document.addEventListener("pointerdown",()=>AU.init(),{once:true});
+document.addEventListener("dblclick",e=>e.preventDefault());
+home();
+
+
+</script>
+</body>
+</html>
